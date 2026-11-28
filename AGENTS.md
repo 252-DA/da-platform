@@ -152,22 +152,44 @@ thay `docker compose`. Dev reload: `scripts/dev_reload.py` mount source nóng.
   sát, R3 coi mọi chuỗi sai là "từ lần xem nguồn gần nhất".
 
 ### worker/ (Python 3.10+, uv, BullMQ python) — nhánh master
-- 6 runner (`worker/runners/`): document, enrichment, content_generation,
-  answer_grading, micro_content_video, outbox. Entry `dev_reload` trong dev.
-- `use_cases/`: run_pipeline (parse->chunk->embed->store), run_enrichment,
-  generate_curriculum_quiz, generate_lesson_cards, generate_micro_outline/
-  quiz, generate_video_script, render_micro_content_video (storyboard `visual`
-  chọn slide PDF, `bullet_reveal` hoặc sơ đồ Manim `flow`/`array`/`stack` từ
-  JSON đã kiểm tra, không chạy code Manim do LLM sinh; ảnh 1080p, zoom nhẹ;
-  edge-tts retry cùng giọng; ffmpeg chuẩn hóa âm lượng -16 LUFS). Manim nằm ở
-  extra `video`, image Docker cài Cairo/Pango, không cần LaTeX cho `Text`.
-  Các use case khác: grade_short_answers,
-  grade_essay_submission,
-  grade_micro_content_answers, extract_relations (knowledge graph PG),
-  curriculum_import, verification (kiểm chứng câu hỏi — judge KHÁC model
-  sinh). `prompts/` tách riêng từng loại.
-- Kết quả về core-api qua `services/result_publisher.py` (id theo trạng
-  thái: RUNNING/SUCCEEDED/FAILED, retry gửi lại cùng id, BullMQ bỏ trùng).
+- **Cấu trúc gói `worker/worker/` & luật phụ thuộc** (khóa bằng
+  `tests/unit/test_package_layout.py`; mỗi gói có docstring `__init__.py`):
+  `runners → container → use_cases → reporters, services → adapters`.
+  - `runners/`: 6 runner — document, enrichment, content_generation,
+    answer_grading, micro_content_video, outbox (đường dẫn
+    `worker.runners.<x>_worker` được compose/Dockerfile/pyproject dùng, giữ
+    nguyên). `bullmq_jobs.py` (`is_final_attempt`, `job_attempt`),
+    `content_generation_jobs.py` (parse lệnh → request 6 loại nội dung). Chỉ
+    runners import runners. Entry `dev_reload` trong dev.
+  - `container/`: mỗi runner một module (`document`, `enrichment`,
+    `content_generation`, `answer_grading`, `outbox`, `micro_content_video`)
+    + `base.py` (builder hạ tầng) + `llm.py` (registry model theo task,
+    `TaskRoles`).
+  - `reporters/`: NƠI DUY NHẤT dựng `kind`/`result_id`/payload gửi
+    `worker_results`, mỗi loại kết quả một module (`document_processing`,
+    `enrichment_content`, `curriculum_import`, `content_generation`,
+    `grading`, `micro_content_video`). Use case/runner gọi reporter, không tự
+    gọi `publisher.publish*`/`make_result_id`.
+  - `adapters/`: I/O riêng của worker (`result_publisher.py` — transport
+    BullMQ, id theo trạng thái RUNNING/SUCCEEDED/FAILED, retry gửi lại cùng
+    id, BullMQ bỏ trùng; `model_binding_store`, `course_document_index`,
+    `ai_runtime_llm_client`); không import phần khác của `worker`.
+  - `services/`: `outbox_projector`, `essay_text`, `processing_generation`;
+    `services/video/`: đường ống video (slide, Manim, edge-tts, phụ đề, ffmpeg).
+  - `use_cases/`: run_pipeline (parse->chunk->embed->store), run_enrichment,
+    generate_curriculum_quiz, generate_lesson_cards, generate_micro_outline/
+    quiz, generate_video_script, render_micro_content_video (storyboard `visual`
+    chọn slide PDF, `bullet_reveal` hoặc sơ đồ Manim `flow`/`array`/`stack` từ
+    JSON đã kiểm tra, không chạy code Manim do LLM sinh; ảnh 1080p, zoom nhẹ;
+    edge-tts retry cùng giọng; ffmpeg chuẩn hóa âm lượng -16 LUFS). Manim nằm ở
+    extra `video`, image Docker cài Cairo/Pango, không cần LaTeX cho `Text`.
+    Các use case khác: grade_short_answers, grade_essay_submission,
+    grade_micro_content_answers, extract_relations (knowledge graph PG),
+    curriculum_import. Use case không import nhau: phần chung ở
+    `use_cases/shared/` (`llm_role`, `quiz_schema`, `rubric_grading`,
+    `verification` — kiểm chứng câu hỏi, judge KHÁC model sinh —
+    `lo_context`, `generated_content`, `chunk_text`, `grading_verdicts`).
+  - `prompts/` tách riêng từng loại.
 - Lỗi format payload -> `UnrecoverableError` (không retry).
 
 ### packages-ai/ = document-chunk (Python lib, clean architecture) — nhánh dev
