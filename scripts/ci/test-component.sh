@@ -97,6 +97,8 @@ case "$c" in
     step "LTI deep link + roles"
     node scripts/test-lti-deep-link.mjs
     node scripts/test-lti-roles.mjs
+    step "trang duyệt đọc hồ sơ kiểm chứng câu hỏi"
+    node scripts/test-quiz-verification.mjs
     ;;
 
   worker)

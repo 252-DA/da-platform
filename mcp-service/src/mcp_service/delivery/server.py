@@ -55,8 +55,12 @@ def create_mcp_server(
         bloom_level: str | None = None,
         assessment_style: str = "quiz",
         top_k: int = 5,
+        source_document_ids: list[str] | None = None,
     ) -> dict:
-        """Retrieve bounded, LO-aligned chunks to ground generated questions."""
+        """Retrieve bounded, LO-aligned chunks to ground generated questions.
+
+        source_document_ids limits the chunks to documents the instructor chose.
+        """
         result = retrieve_quiz_context_use_case.execute(
             RetrieveQuizContextRequest(
                 course_id=course_id,
@@ -65,6 +69,9 @@ def create_mcp_server(
                 bloom_level=bloom_level,
                 assessment_style=assessment_style,
                 top_k=top_k,
+                source_document_ids=(
+                    tuple(source_document_ids) if source_document_ids is not None else None
+                ),
             )
         )
         if result.is_err():

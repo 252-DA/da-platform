@@ -273,12 +273,12 @@
     },
     "verificationEvidence": {
       "type": "object",
-      "description": "Hồ sơ kiểm chứng, lưu nguyên vào verification_evidence. Judge chỉ kiểm bám nguồn (criterion = source_grounding); requested_bloom_level là mức Bloom được YÊU CẦU khi sinh, không có bước nào đánh giá mức Bloom thật của câu.",
+      "description": "Hồ sơ kiểm chứng, lưu nguyên vào verification_evidence. criterion = source_grounding: judge một lượt chỉ kiểm bám nguồn (card, quiz micro-content). criterion = two_pass_judge (quiz theo LO): luật bằng code và câu trích nguyên văn chạy trước, rồi giám khảo tự giải không có đáp án (pass1) và chấm có đáp án; lo_aligned, assessed_bloom_level và distractor_review chỉ là cảnh báo (warnings), không tự loại câu. requested_bloom_level là mức Bloom được YÊU CẦU khi sinh. Không chặn thuộc tính lạ để hồ sơ cũ và mới cùng đọc được.",
       "properties": {
-        "criterion": { "const": "source_grounding" },
+        "criterion": { "enum": ["source_grounding", "two_pass_judge"] },
         "judge_verdict": {
           "oneOf": [
-            { "enum": ["supported", "contradicted", "not_enough_evidence"] },
+            { "enum": ["supported", "contradicted", "not_enough_evidence", "rule_violation", "ambiguous", "key_mismatch"] },
             { "type": "null" }
           ]
         },
@@ -302,7 +302,53 @@
         "judge_model": { "type": ["string", "null"] },
         "judge_is_writer": { "type": "boolean" },
         "source_chunk_ids": { "type": "array", "items": { "type": "string" } },
-        "requested_bloom_level": { "type": ["integer", "null"], "minimum": 1, "maximum": 6 }
+        "requested_bloom_level": { "type": ["integer", "null"], "minimum": 1, "maximum": 6 },
+        "regenerator_model": { "type": ["string", "null"], "description": "Model sửa câu bị loại (task quiz_regeneration)." },
+        "writer_difficulty": { "oneOf": [{ "enum": ["easy", "medium", "hard"] }, { "type": "null" }] },
+        "lo_alignment_rationale": { "type": ["string", "null"], "description": "Lý do model viết cho rằng câu bám LO." },
+        "source_ids_inferred": { "type": "boolean", "description": "true: không có căn cứ cụ thể, source_chunk_ids là toàn bộ đoạn đã đưa vào prompt." },
+        "evidence_quote": { "type": ["string", "null"] },
+        "evidence_quote_found": { "type": "boolean" },
+        "evidence_quote_chunk_id": { "type": ["string", "null"] },
+        "evidence_quote_page": { "type": ["integer", "null"] },
+        "distractor_rationales": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": { "choice": { "type": "string" }, "misconception": { "type": "string" } },
+                "required": ["choice"]
+              }
+            },
+            { "type": "null" }
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "description": "Cảnh báo cho trang duyệt: luật cách viết, mức Bloom giám khảo đánh giá, LO, phương án sai.",
+          "items": {
+            "type": "object",
+            "properties": { "code": { "type": "string" }, "message": { "type": "string" } },
+            "required": ["code", "message"]
+          }
+        },
+        "rule_findings": {
+          "type": "array",
+          "description": "Luật chặn mà bản cuối vi phạm (chỉ có khi câu được giữ ở trạng thái FLAGGED).",
+          "items": {
+            "type": "object",
+            "properties": { "code": { "type": "string" }, "message": { "type": "string" } },
+            "required": ["code", "message"]
+          }
+        },
+        "pass1": { "type": ["object", "null"], "description": "Lượt 1: kết quả tự giải với từng thứ tự phương án." },
+        "lo_aligned": { "type": ["boolean", "null"] },
+        "lo_alignment_review": { "type": ["string", "null"] },
+        "assessed_bloom_level": { "type": ["integer", "null"], "minimum": 1, "maximum": 6 },
+        "assessed_bloom_reason": { "type": ["string", "null"] },
+        "bloom_matches_request": { "type": ["boolean", "null"] },
+        "distractor_review": { "type": "array", "items": { "type": "object" } }
       },
       "required": ["criterion", "judge_verdict", "regeneration_attempts", "writer_model", "judge_model"]
     },

@@ -76,9 +76,11 @@ class Spec:
 
 _QUIZ_PROMPT = "worker.prompts.curriculum_quiz"
 _QUIZ_ARGS = dict(
-    course_title="C", lo_code="L", lo_vi="V", lo_en=None, bloom="b", style="quiz", count=1,
+    course_title="C", lo_code="L", lo_vi="V", lo_en=None, bloom="b", count=1,
     context_parts=["x"],
 )
+# Schema từng kiểu câu nằm chung ở quiz_schema.py (dùng cho quiz theo LO và quiz micro).
+QUIZ_SCHEMA = USE_CASES / "shared" / "quiz_schema.py"
 
 
 def _quiz_spec(question_type: str, definition: str, pydantic_model: str) -> Spec:
@@ -89,7 +91,7 @@ def _quiz_spec(question_type: str, definition: str, pydantic_model: str) -> Spec
         example=lambda m: m._KINDS[question_type].item_json,
         render=lambda m: m.generation(**_QUIZ_ARGS, question_type=question_type).user,
         payload_key="questions",
-        use_case=USE_CASES / "generate_curriculum_quiz.py",
+        use_case=QUIZ_SCHEMA,
         pydantic_model=pydantic_model,
         stored_model="StoredQuizItem",
         code_filled={"model_id": "model_id"},
@@ -97,11 +99,11 @@ def _quiz_spec(question_type: str, definition: str, pydantic_model: str) -> Spec
 
 
 SPECS = (
-    _quiz_spec("MCQ_SINGLE", "quizItem", "_CurriculumQuestion"),
-    _quiz_spec("MCQ_MULTI", "multiAnswerItem", "_MultiAnswerQuestion"),
-    _quiz_spec("TRUE_FALSE", "trueFalseItem", "_TrueFalseQuestion"),
-    _quiz_spec("FILL_BLANK", "fillBlankItem", "_FillBlankQuestion"),
-    _quiz_spec("SHORT_ANSWER", "shortAnswerItem", "_ShortAnswerQuestion"),
+    _quiz_spec("MCQ_SINGLE", "quizItem", "CurriculumQuestion"),
+    _quiz_spec("MCQ_MULTI", "multiAnswerItem", "MultiAnswerQuestion"),
+    _quiz_spec("TRUE_FALSE", "trueFalseItem", "TrueFalseQuestion"),
+    _quiz_spec("FILL_BLANK", "fillBlankItem", "FillBlankQuestion"),
+    _quiz_spec("SHORT_ANSWER", "shortAnswerItem", "ShortAnswerQuestion"),
     Spec(
         label="lesson card",
         definition="lessonCard",

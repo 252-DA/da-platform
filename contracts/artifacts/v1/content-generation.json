@@ -61,7 +61,21 @@
           "items": { "type": "string", "minLength": 1 }
         },
         "correct_index": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "distractor_rationales": {
+          "type": "array",
+          "description": "Mỗi phương án sai kèm hiểu lầm mà nó đại diện (Haladyna, Downing & Rodriguez 2002); giám khảo lượt 2 và giảng viên dùng.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "choice": { "type": "string", "minLength": 1 },
+              "misconception": { "type": "string" }
+            },
+            "required": ["choice", "misconception"],
+            "additionalProperties": false
+          }
+        },
         "explanation": { "type": "string", "minLength": 1 },
+        "evidence_quote": { "type": "string", "description": "1–2 câu chép nguyên văn từ một đoạn nguồn làm căn cứ cho đáp án; worker kiểm chuỗi có thật trong đoạn nguồn. Thiếu hoặc không tìm thấy thì câu vào vòng sửa." },
         "difficulty": { "enum": ["easy", "medium", "hard"] },
         "lo_alignment_rationale": { "type": "string", "minLength": 1 },
         "source_chunk_ids": {
@@ -99,7 +113,21 @@
           "uniqueItems": true,
           "items": { "type": "integer", "minimum": 0, "maximum": 5 }
         },
+        "distractor_rationales": {
+          "type": "array",
+          "description": "Mỗi phương án sai kèm hiểu lầm mà nó đại diện (Haladyna, Downing & Rodriguez 2002); giám khảo lượt 2 và giảng viên dùng.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "choice": { "type": "string", "minLength": 1 },
+              "misconception": { "type": "string" }
+            },
+            "required": ["choice", "misconception"],
+            "additionalProperties": false
+          }
+        },
         "explanation": { "type": "string", "minLength": 1 },
+        "evidence_quote": { "type": "string", "description": "1–2 câu chép nguyên văn từ một đoạn nguồn làm căn cứ cho đáp án; worker kiểm chuỗi có thật trong đoạn nguồn. Thiếu hoặc không tìm thấy thì câu vào vòng sửa." },
         "difficulty": { "enum": ["easy", "medium", "hard"] },
         "lo_alignment_rationale": { "type": "string", "minLength": 1 },
         "source_chunk_ids": {
@@ -127,6 +155,7 @@
         "question": { "type": "string", "minLength": 1 },
         "is_true": { "type": "boolean" },
         "explanation": { "type": "string", "minLength": 1 },
+        "evidence_quote": { "type": "string", "description": "1–2 câu chép nguyên văn từ một đoạn nguồn làm căn cứ cho đáp án; worker kiểm chuỗi có thật trong đoạn nguồn. Thiếu hoặc không tìm thấy thì câu vào vòng sửa." },
         "difficulty": { "enum": ["easy", "medium", "hard"] },
         "lo_alignment_rationale": { "type": "string", "minLength": 1 },
         "source_chunk_ids": {
@@ -158,6 +187,7 @@
           "items": { "type": "string", "minLength": 1 }
         },
         "explanation": { "type": "string", "minLength": 1 },
+        "evidence_quote": { "type": "string", "description": "1–2 câu chép nguyên văn từ một đoạn nguồn làm căn cứ cho đáp án; worker kiểm chuỗi có thật trong đoạn nguồn. Thiếu hoặc không tìm thấy thì câu vào vòng sửa." },
         "difficulty": { "enum": ["easy", "medium", "hard"] },
         "lo_alignment_rationale": { "type": "string", "minLength": 1 },
         "source_chunk_ids": {
@@ -190,6 +220,7 @@
           "items": { "type": "string", "minLength": 1 }
         },
         "explanation": { "type": "string", "minLength": 1 },
+        "evidence_quote": { "type": "string", "description": "1–2 câu chép nguyên văn từ một đoạn nguồn làm căn cứ cho đáp án; worker kiểm chuỗi có thật trong đoạn nguồn. Thiếu hoặc không tìm thấy thì câu vào vòng sửa." },
         "difficulty": { "enum": ["easy", "medium", "hard"] },
         "lo_alignment_rationale": { "type": "string", "minLength": 1 },
         "source_chunk_ids": {

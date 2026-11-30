@@ -9,7 +9,7 @@ so it reads this JSON copy instead. contracts/proto/ is the directory both
 core-api and web already mount at /app/proto.
 
 The tasks listed are the ones a worker resolves per job through
-``TaskRoles.role(...)`` in worker/worker/container.py -- the only tasks a
+``TaskRoles.role(...)`` in worker/worker/container/ -- the only tasks a
 binding in llm_model_bindings actually changes. ``use_cases`` are the
 llm_usage_logs.use_case values each task's calls are logged under, so the
 page can show what a task last ran on.
@@ -32,24 +32,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PY = ROOT / "ai-sdk/src/ai_runtime/catalog.py"
-CONTAINER_PY = ROOT / "worker/worker/container.py"
+# Gói container của worker (mỗi runner một module); trước là một file container.py.
+CONTAINER_DIR = ROOT / "worker/worker/container"
 OUTPUT = ROOT / "contracts/proto/llm_model_catalog.json"
 
 # Task -> the llm_usage_logs.use_case values its calls are logged under.
-# Writer and judge are shared by quiz and lesson cards (worker/container.py).
+# Writer, judge and regenerator are shared by quiz and lesson cards
+# (worker/container/content_generation.py).
 TASK_USE_CASES: dict[str, list[str]] = {
     "quiz_generation": [
         "quiz_generation",
-        "quiz_regeneration",
+        "quiz_generation_topup",
         "card_generation",
-        "card_regeneration",
         "relation_extraction",
     ],
     "quiz_verification": [
+        "quiz_judge_solve",
+        "quiz_judge_review",
         "quiz_verification",
         "card_verification",
         "answer_grading",
         "essay_grading",
+    ],
+    "quiz_regeneration": [
+        "quiz_regeneration",
+        "card_regeneration",
     ],
     "enrichment": ["enrichment_cards", "enrichment_quiz"],
 }
@@ -65,7 +72,8 @@ def _load_catalog():
 
 def _routed_tasks(catalog) -> set[str]:
     """Task constants the worker passes to ``.role(...)``, as task strings."""
-    names = set(re.findall(r"\.role\(([A-Z_]+)\)", CONTAINER_PY.read_text(encoding="utf-8")))
+    source = "\n".join(p.read_text(encoding="utf-8") for p in sorted(CONTAINER_DIR.glob("*.py")))
+    names = set(re.findall(r"\.role\(([A-Z_]+)\)", source))
     return {getattr(catalog, name) for name in names}
 
 
@@ -101,7 +109,7 @@ def problems(catalog_json: dict) -> list[str]:
     listed = set(TASK_USE_CASES)
     if routed != listed:
         out.append(
-            "tasks resolved per job in worker/container.py "
+            "tasks resolved per job in worker/container/ "
             f"{sorted(routed)} != TASK_USE_CASES {sorted(listed)}"
         )
     names = {p["name"] for p in catalog_json["profiles"]}

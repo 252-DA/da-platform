@@ -187,9 +187,24 @@ thay `docker compose`. Dev reload: `scripts/dev_reload.py` mount source nóng.
     grade_micro_content_answers, extract_relations (knowledge graph PG),
     curriculum_import. Use case không import nhau: phần chung ở
     `use_cases/shared/` (`llm_role`, `quiz_schema`, `rubric_grading`,
-    `verification` — kiểm chứng câu hỏi, judge KHÁC model sinh —
-    `lo_context`, `generated_content`, `chunk_text`, `grading_verdicts`).
-  - `prompts/` tách riêng từng loại.
+    `verification` — vòng chấm/sửa, từ vòng 1 chỉ chấm lại câu vừa sửa —
+    `lo_context`, `generated_content`, `chunk_text`, `grading_verdicts`,
+    `question_batch` — kiểm schema từng câu —, `quiz_pipeline` — sinh → bỏ
+    trùng → kiểm → sinh bù một lần —, `quiz_rules` — luật cách viết bằng
+    code —, `evidence_quote` — câu trích nguyên văn phải có trong nguồn —,
+    `quiz_judge` — giám khảo hai lượt: tự giải không xem đáp án với hai thứ
+    tự phương án, rồi chấm có đáp án; Bloom/LO/phương án sai chỉ cảnh báo —,
+    `quiz_items`).
+  - Luồng quiz theo LO (`generate_curriculum_quiz`): ngữ cảnh luôn qua MCP
+    (kèm `source_document_ids`, 5–10 đoạn theo số câu), luật + câu trích
+    chạy trước giám khảo, ba vai model theo task: `quiz_generation` (viết),
+    `quiz_verification` (chấm), `quiz_regeneration` (sửa). Quiz micro dùng
+    chung schema/luật/sinh bù nhưng giữ giám khảo một lượt theo dải trang.
+    Hồ sơ (`verification_evidence`, criterion `two_pass_judge`) mang cảnh báo
+    cho trang `/manage/review`.
+  - `prompts/` tách riêng từng loại; `bloom_guide.py` là bảng hướng dẫn 6
+    mức Bloom (bản nháp, cần giảng viên duyệt), `quiz_judge.py` là prompt
+    giám khảo hai lượt.
 - Lỗi format payload -> `UnrecoverableError` (không retry).
 
 ### packages-ai/ = document-chunk (Python lib, clean architecture) — nhánh dev
@@ -218,7 +233,8 @@ thay `docker compose`. Dev reload: `scripts/dev_reload.py` mount source nóng.
   đa 2 lần nếu sai format. Không DB: mọi dữ liệu qua tools của mcp-service.
 
 ### mcp-service/ (FastMCP :8001/mcp)
-- Tools: retrieve_quiz_context, search_course_chunks, get_document_page,
+- Tools: retrieve_quiz_context (nhận `source_document_ids` để chỉ lấy đoạn
+  của LO trong tài liệu giảng viên chọn), search_course_chunks, get_document_page,
   list_course_documents, get_course_outline, get_neighbor_chunks,
   get_concept_relations. Embedding qua GrpcEmbedder (không load BGE local),
   không dùng Neo4j.

@@ -33,9 +33,8 @@
       "default_profile": "deepseek-chat",
       "use_cases": [
         "quiz_generation",
-        "quiz_regeneration",
+        "quiz_generation_topup",
         "card_generation",
-        "card_regeneration",
         "relation_extraction"
       ]
     },
@@ -43,10 +42,20 @@
       "task": "quiz_verification",
       "default_profile": "gemini-flash-lite",
       "use_cases": [
+        "quiz_judge_solve",
+        "quiz_judge_review",
         "quiz_verification",
         "card_verification",
         "answer_grading",
         "essay_grading"
+      ]
+    },
+    {
+      "task": "quiz_regeneration",
+      "default_profile": "deepseek-chat",
+      "use_cases": [
+        "quiz_regeneration",
+        "card_regeneration"
       ]
     },
     {
