@@ -180,7 +180,10 @@ thay `docker compose`. Dev reload: `scripts/dev_reload.py` mount source nóng.
     generate_curriculum_quiz, generate_lesson_cards, generate_micro_outline/
     quiz, generate_video_script, render_micro_content_video (storyboard `visual`
     chọn slide PDF, `bullet_reveal` hoặc sơ đồ Manim `flow`/`array`/`stack` từ
-    JSON đã kiểm tra, không chạy code Manim do LLM sinh; ảnh 1080p, zoom nhẹ;
+    JSON đã kiểm tra, dựng bởi `services/video/diagram_generator.py`;
+    `visual_mode` `MANIM_*` chạy mẫu thuật toán hoặc code Manim do LLM/giảng
+    viên viết qua `services/manim_generator.py` và thắng `visual`, clip hỏng thì
+    lùi về slide + gửi `fallback_*`; ảnh 1080p, zoom nhẹ;
     edge-tts retry cùng giọng; ffmpeg chuẩn hóa âm lượng -16 LUFS). Manim nằm ở
     extra `video`, image Docker cài Cairo/Pango, không cần LaTeX cho `Text`.
     Các use case khác: grade_short_answers, grade_essay_submission,

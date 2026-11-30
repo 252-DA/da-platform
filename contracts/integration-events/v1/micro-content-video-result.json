@@ -47,6 +47,16 @@
                 "required": ["scene_index", "title", "start_ms", "end_ms", "duration_ms"],
                 "additionalProperties": false
               }
+            },
+            "fallback_used": {
+              "type": "boolean",
+              "description": "true khi ít nhất một cảnh Manim (scene.visual_mode) hỏng và đã lùi về slide tĩnh."
+            },
+            "fallback_reason": { "type": "string", "maxLength": 1000 },
+            "fallbacks": {
+              "type": "array",
+              "maxItems": 100,
+              "items": { "type": "object" }
             }
           },
           "required": [
