@@ -72,7 +72,7 @@ Nghiên cứu tách biệt **3 chiều độc lập** vì một video có thể 
 | Khía cạnh | Câu hỏi cốt lõi | Thành phần đo lường (trọng số nội chiều) | Trọng số $\text{CFS}$ | Tình huống thất bại điển hình khi tách riêng chiều |
 | :--- | :--- | :--- | :---: | :--- |
 | **1. Content Fidelity ($S_{\text{content}}$)** | Video có truyền tải **đúng, đủ, không bịa đặt** nội dung slide không? | $KCC$ ($0.40$), $1 - HR$ ($0.40$), $FDP$ ($0.20$) | **$40\%$** | Giảng viên AI tạo hoạt họa Manim rất mượt và nói đúng tốc độ chuẩn, nhưng đọc nhầm độ phức tạp Insertion Sort từ $O(n^2)$ thành $O(n \log n)$ hoặc tự bịa thêm ví dụ sai $\implies$ hỏng $FDP / HR$, rớt $S_{\text{content}}$. |
-| **2. Visual Fidelity ($S_{\text{visual}}$)** | Hình ảnh, biểu đồ, công thức và animation có được thể hiện **chính xác & đồng bộ** không? | Slide tĩnh: $VP$ ($0.60$), $\text{Sync}_{AV}$ ($0.40$)<br/>Hybrid: $VP$ ($0.40$), $\text{Sync}_{AV}$ ($0.30$), $AF$ ($0.30$) | **$30\%$** | Lời giảng đúng $100\%$ slide ($S_{\text{content}} = 99.50$), nhưng chỉ chiếu một trang slide tĩnh cho cả 6 lượt hoán đổi thuật toán $\implies$ người học không thấy vết chạy mảng, thực đo Nhóm A chỉ đạt $S_{\text{visual}} = 67.00 < 75.0 \implies \text{FLAGGED}$. |
+| **2. Visual Fidelity ($S_{\text{visual}}$)** | Hình ảnh, biểu đồ, công thức và animation có được thể hiện **chính xác & đồng bộ** không? | Slide tĩnh: $VP$ ($0.60$), $\text{Sync}_{AV}$ ($0.40$)<br/>Hybrid: $VP$ ($0.40$), $\text{Sync}_{AV}$ ($0.30$), $AF$ ($0.30$) | **$30\%$** | Lời giảng đúng $100\%$ slide (hồ sơ minh họa $S_{\text{content}} = 99.50$), nhưng chỉ chiếu một trang slide tĩnh cho cả 6 lượt hoán đổi thuật toán $\implies$ người học không thấy vết chạy mảng, trên hồ sơ Baseline Nhóm A chỉ đạt $S_{\text{visual}} = 67.00 < 75.0 \implies \text{FLAGGED}$. |
 | **3. Pedagogical Quality ($S_{\text{pedagogy}}$)** | Video có giúp người học **hiểu bài và đạt Chuẩn đầu ra (LO)** hiệu quả không? | $PQCS$ ($0.50$), $LO_{\text{align}}$ ($0.30$), $\text{Pacing}$ ($0.20$) | **$30\%$** | Video giữ nguyên slide và đọc từng chữ trên slide không sai một từ, nhưng đọc quá nhanh ($220$ WPM), không giải thích trực giác biến `walker`/`temp` $\implies$ người học/VLM làm sai câu hỏi tầng *Understand/Apply* trong PresentQuiz, rớt $S_{\text{pedagogy}}$. |
 
 ### 2.3. Bộ công thức Toán học Định lượng & Quy tắc Kiểm duyệt Kép
@@ -131,7 +131,7 @@ Khi bảo vệ đồ án, một câu hỏi phổ biến từ Hội đồng là: 
 ### 3.2. Phân tích 5 điểm khác biệt bản chất
 
 1. **Từ *"Sinh thử một lần" (Unverified Generation)* sang *"Sinh có kiểm chứng & đo lường được" (Auditable Grounded Pipeline)**: Chatbot đại trà chỉ dừng ở vai trò *máy sinh văn bản/mã nguồn*. Hệ thống của nghiên cứu bổ sung cả **lớp kiểm toán học thuật tự động**: mỗi cảnh đều có bằng chứng bám trang slide, chỉ số $KCC, HR, FDP$, và ngưỡng chặn `FLAGGED` khi chưa an toàn.
-2. **Định lượng hóa yếu tố sư phạm thay vì đánh giá cảm tính**: Chatbot có thể tóm tắt slide rất trôi chảy nhưng lại không phù hợp để giảng qua video (nói quá nhanh, bỏ qua vết chạy mảng ở giữa bài). Nghiên cứu chứng minh định lượng bằng **PresentQuiz** và **Nhịp độ WPM**: một bài giảng dù không bịa chữ ($S_{\text{content}}=99.50$) nhưng thiếu hoạt họa từng bước vẫn bị rớt chiều trực quan ($S_{\text{visual}}=67.00 < 75.0$).
+2. **Định lượng hóa yếu tố sư phạm thay vì đánh giá cảm tính**: Chatbot có thể tóm tắt slide rất trôi chảy nhưng lại không phù hợp để giảng qua video (nói quá nhanh, bỏ qua vết chạy mảng ở giữa bài). Khung đánh giá định lượng bằng **PresentQuiz** và **Nhịp độ WPM** cho thấy (như minh họa ở kịch bản hiệu chuẩn Baseline): một bài giảng dù không bịa chữ ($S_{\text{content}}=99.50$) nhưng thiếu hoạt họa từng bước vẫn bị rớt chiều trực quan ($S_{\text{visual}}=67.00 < 75.0$).
 3. **Biến mã Manim không ổn định của LLM thành thành phần công nghiệp chịu lỗi**: Nếu nhờ ChatGPT viết script Manim cho 10 cảnh, giảng viên thường gặp lỗi phiên bản API hoặc lỗi LaTeX khi tự chạy tay. Kiến trúc **2 tầng + AST Guard + Vòng tự sửa 3 lượt + Fallback Slide tĩnh** biến Manim từ công cụ nghiên cứu khó dùng thành một module vận hành tự động đạt tỷ lệ **0% crash** trên production.
 4. **Cầu nối chuẩn xác giữa Hình ảnh tĩnh và Chuyển động thuật toán (Hybrid Scene Composition)**: Thay vì ép mọi cảnh đều phải dựng AI phức tạp (tốn chi phí và rủi ro lỗi) hoặc tất cả chỉ là slide tĩnh (khô khan), hệ thống cho phép **trộn linh hoạt cấp từng cảnh**: giữ slide tĩnh cho phần định nghĩa/mã giả của giảng viên, chỉ bật Manim ở cảnh vết chạy thuật toán.
 5. **Tích hợp khép kín vào quy trình giảng dạy đại học (Canvas LMS + Formative Quiz)**: Sản phẩm không đứng cô lập ngoài lớp học mà gắn trực tiếp với Chuẩn đầu ra (`LO`), lưu vết tiến độ xem video và điểm tự luyện tập của sinh viên trên môi trường LMS thực tế.
@@ -221,15 +221,19 @@ Khi bảo vệ đồ án, một câu hỏi phổ biến từ Hội đồng là: 
 | `bubble_sort` | `[52, 18, 41, 9, 33, 24]` | **31.5 s** | 818 KB | **17.2 ms** (`cached=True`) |
 | `quicksort` | `[38, 12, 45, 7, 29, 21]` | **30.7 s** | 854 KB | **22.9 ms** (`cached=True`) |
 
-### 6.3. Đối chứng 3 Nhóm A / B / C trên 8 Chủ đề `CO2003` ($N = 24$ cấu hình)
+### 6.3. Minh họa Công thức & Hiệu chuẩn 3 Nhóm A / B / C trên 8 Hồ sơ Chủ đề `CO2003` (*Benchmark Calibration*)
+
+> [!NOTE]
+> **Phân loại số liệu**: Bảng dưới đây là **minh họa công thức (*Benchmark Calibration*)** được tính bởi `evaluate_content_fidelity_v2.py` trên bộ `metrics_by_group` khai báo sẵn trong `benchmarks/dsa_algorithms_benchmark.json`, **chưa phải kết quả chạy thực nghiệm live hay đo trên người học**. Các số liệu thực đo hệ thống nằm tại Mục `6.1` và `6.2`.
+
 | Nhóm thực nghiệm | $S_{\text{content}}$ (TB) | $S_{\text{visual}}^{\text{hybrid}}$ (TB $\pm$ SD) | $AF$ (TB) | $S_{\text{pedagogy}}$ (TB) | $PQCS$ (TB) | **CFS Tổng hợp (TB $\pm$ SD)** | Tỷ lệ `PASSED` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Nhóm A: Slide-Only** *(Baseline)* | $99.50$ | $67.00 \pm 0.32$ | $0.0\%$ | $86.20$ | $78.25\%$ | **$85.75 \pm 1.40$** | $0.0\%$ |
-| **Nhóm B: Hybrid — `MANIM_AUTO`** | $99.38$ | **$90.55 \pm 2.18$** | $86.25\%$ | $95.31$ | $93.62\%$ | **$95.51 \pm 1.60$** | **$100.0\%$** |
-| **Nhóm C: Hybrid — Template (Upper Bound)** | $100.00$ | **$96.64 \pm 0.66$** | $96.12\%$ | $98.00$ | $97.88\%$ | **$98.40 \pm 0.42$** | **$100.0\%$** |
+| **Nhóm A: Slide-Only** *(Baseline — Minh họa)* | $99.50$ | $67.00 \pm 0.32$ | $0.0\%$ | $86.20$ | $78.25\%$ | **$85.75 \pm 1.40$** | $0.0\%$ |
+| **Nhóm B: Hybrid — `MANIM_AUTO`** *(Minh họa)* | $99.38$ | **$90.55 \pm 2.18$** | $86.25\%$ | $95.31$ | $93.62\%$ | **$95.51 \pm 1.60$** | **$100.0\%$** |
+| **Nhóm C: Hybrid — Template** *(Minh họa)* | $100.00$ | **$96.64 \pm 0.66$** | $96.12\%$ | $98.00$ | $97.88\%$ | **$98.40 \pm 0.42$** | **$100.0\%$** |
 
-* **Cải thiện $\Delta$ (Nhóm B `MANIM_AUTO` vs. Nhóm A Baseline)**: $\Delta S_{\text{visual}} = \mathbf{+23.55}$ điểm, $\Delta PQCS = \mathbf{+15.37\%}$, $\Delta\text{CFS} = \mathbf{+9.76}$ điểm.
-* **Cải thiện $\Delta$ (Nhóm C Template vs. Nhóm A Baseline)**: $\Delta S_{\text{visual}} = \mathbf{+29.64}$ điểm, $\Delta PQCS = \mathbf{+19.63\%}$, $\Delta\text{CFS} = \mathbf{+12.65}$ điểm (khoảng cách giữa Nhóm B và Nhóm C chỉ còn **$2.89$ điểm**).
+* **Chênh lệch minh họa $\Delta$ (Nhóm B `MANIM_AUTO` vs. Nhóm A Baseline)**: $\Delta S_{\text{visual}} = \mathbf{+23.55}$ điểm, $\Delta PQCS = \mathbf{+15.37\%}$, $\Delta\text{CFS} = \mathbf{+9.76}$ điểm.
+* **Chênh lệch minh họa $\Delta$ (Nhóm C Template vs. Nhóm A Baseline)**: $\Delta S_{\text{visual}} = \mathbf{+29.64}$ điểm, $\Delta PQCS = \mathbf{+19.63\%}$, $\Delta\text{CFS} = \mathbf{+12.65}$ điểm (khoảng cách giữa Nhóm B và Nhóm C chỉ còn **$2.89$ điểm**).
 
 ---
 

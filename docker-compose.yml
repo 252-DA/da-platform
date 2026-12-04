@@ -512,8 +512,9 @@ services:
       WORKER_CONCURRENCY: "1"
       HEALTH_PORT: "8086"
       METRICS__PORT: "9097"
-      # Tự động dự phòng bằng giọng đọc tiếng Việt thật (Google Translate TTS) khi Microsoft Edge TTS chập chờn NoAudioReceived
-      MICRO_CONTENT_GOOGLE_TTS_FALLBACK: "${MICRO_CONTENT_GOOGLE_TTS_FALLBACK:-true}"
+      LLM_PROFILE__MANIM_CODEGEN: "${LLM_PROFILE__MANIM_CODEGEN:-}"
+      # Tắt mặc định trên môi trường chung; đặt MICRO_CONTENT_GOOGLE_TTS_FALLBACK=true trong .env nếu mạng dev bị Edge TTS chập chờn (cảnh dùng fallback vẫn được ghi vào fallbacks)
+      MICRO_CONTENT_GOOGLE_TTS_FALLBACK: "${MICRO_CONTENT_GOOGLE_TTS_FALLBACK:-false}"
     ports:
       - "8086:8086"
       - "9097:9097"

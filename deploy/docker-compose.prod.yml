@@ -480,6 +480,8 @@ services:
       WORKER_CONCURRENCY: "1"
       HEALTH_PORT: "8086"
       METRICS__PORT: "9097"
+      LLM_PROFILE__MANIM_CODEGEN: "${LLM_PROFILE__MANIM_CODEGEN:-}"
+      MICRO_CONTENT_GOOGLE_TTS_FALLBACK: "${MICRO_CONTENT_GOOGLE_TTS_FALLBACK:-false}"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8086/health', timeout=3)"]
       interval: 15s

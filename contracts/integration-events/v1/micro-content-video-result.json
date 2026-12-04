@@ -47,6 +47,24 @@
                 "required": ["scene_index", "title", "start_ms", "end_ms", "duration_ms"],
                 "additionalProperties": false
               }
+            },
+            "fallback_used": { "type": "boolean" },
+            "fallback_reason": { "type": "string", "maxLength": 1000 },
+            "fallbacks": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scene_index": { "type": "integer", "minimum": 0 },
+                  "title": { "type": "string" },
+                  "requested_visual_mode": { "type": "string" },
+                  "fallback_mode": { "type": "string" },
+                  "error_category": { "type": "string" },
+                  "manim_attempts": { "type": "integer", "minimum": 0 },
+                  "reason": { "type": "string" }
+                }
+              }
             }
           },
           "required": [

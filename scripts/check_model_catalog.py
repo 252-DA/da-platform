@@ -52,6 +52,7 @@ TASK_USE_CASES: dict[str, list[str]] = {
         "essay_grading",
     ],
     "enrichment": ["enrichment_cards", "enrichment_quiz"],
+    "manim_codegen": ["manim_codegen"],
 }
 
 

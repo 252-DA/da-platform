@@ -65,7 +65,7 @@ Ba clip hoạt họa thực tế (bao gồm bản thí điểm 5-Pass và 2 clip
 
 ---
 
-## 3. Thực nghiệm 2 — Đối chứng 3 Nhóm A/B/C trên Khung 3 Chiều (Có Thành phần Animation Fidelity)
+## 3. Minh họa Công thức & Hiệu chuẩn 3 Nhóm A/B/C trên Khung 3 Chiều (*Benchmark Calibration*)
 
 ### 3.1. Công thức Mở rộng cho Chiều Trực quan Hybrid
 
@@ -79,7 +79,10 @@ Trong đó:
 * **Nhóm C (Hybrid — `MANIM_TEMPLATE` / Handcrafted Upper Bound)**: Mốc trần chất lượng cao nhất dùng template tham số hóa hoặc kịch bản tinh chỉnh.
 * Quy tắc an toàn kép (*Dual-Condition Safety Rule*) giữ nguyên: $\text{PASSED} \iff (\text{CFS} \ge 85.0) \land (\min(S_{\text{content}}, S_{\text{visual}}, S_{\text{pedagogy}}) \ge 75.0)$.
 
-### 3.2. Kết quả Tổng hợp Đối chứng trên 8 Chủ đề CO2003 ($N = 24$ cấu hình video)
+### 3.2. Kết quả Minh họa Công thức Đối chứng trên 8 Hồ sơ Chủ đề CO2003 ($N = 24$ cấu hình)
+
+> [!NOTE]
+> **Ghi chú minh bạch số liệu**: Bảng và các giá trị $\Delta$ dưới đây là **kết quả minh họa công thức & hiệu chuẩn độ nhạy (*Benchmark Calibration*)** được tính bằng `evaluate_content_fidelity_v2.py` trên hồ sơ `metrics_by_group` khai báo trong [dsa_algorithms_benchmark.json](file:///D:/DATN/DA/benchmarks/dsa_algorithms_benchmark.json), **chưa phải số đo thực nghiệm chạy live đa mô hình hay thử nghiệm trên sinh viên**. Xem thêm Mục [3.3](#33-bảng-điểm-chi-tiết-theo-từng-thuật-toán-dsa_01--dsa_08).
 
 | Nhóm thực nghiệm | $S_{\text{content}}$ (TB) | $S_{\text{visual}}^{\text{hybrid}}$ (TB $\pm$ SD) | $AF$ (TB) | $S_{\text{pedagogy}}$ (TB) | $PQCS$ (TB) | **CFS Tổng hợp (TB $\pm$ SD)** | Tỷ lệ `PASSED` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -121,4 +124,4 @@ Trong đó:
 
 1. **Tính toàn vẹn kiến trúc**: Việc tách Bước 1.5 (`ManimGenerator`) đứng trước Bước 1 (`VideoComposer`) giúp hệ thống mở rộng sang bất kỳ thuật toán nào mà không phá vỡ luồng ghép FFmpeg hay hợp đồng dữ liệu của `core-api`.
 2. **An toàn vận hành tuyệt đối**: Kết hợp AST Security Guard + vòng lặp tự sửa 3 vòng + Fallback `SLIDE_STATIC` kèm nhãn `FLAGGED` trên giao diện giúp đạt tỷ lệ **0% crash**, đảm bảo giảng viên luôn có video sử dụng ngay cả trong trường hợp LLM sinh mã lỗi.
-3. **Hiệu quả sư phạm vượt trội**: Bổ sung hoạt họa Manim vào đúng các cảnh vết chạy thuật toán giúp nâng điểm trực quan thêm **$+23.55$ đến $+29.64$ điểm**, nâng độ chính xác bài thi PresentQuiz thêm **$+15.37\%$ đến $+19.63\%$**, đồng thời vẫn bảo toàn nguyên vẹn ngữ cảnh slide gốc của giảng viên ở các cảnh lý thuyết và mã giả.
+3. **Tiềm năng hiệu quả sư phạm theo thiết kế khung đo (cần đo thật khi chạy live + thử nghiệm sinh viên)**: Trên hồ sơ hiệu chuẩn công thức, việc bổ sung hoạt họa Manim vào đúng các cảnh vết chạy thuật toán nâng điểm trực quan thêm **$+23.55$ đến $+29.64$ điểm**, nâng độ chính xác trả lời quiz giả lập (PQCS) thêm **$+15.37\%$ đến $+19.63\%$**; các bước chạy live đa mô hình và khảo sát sinh viên thực tế sẽ cung cấp số đo thực nghiệm chính thức thay cho bộ hồ sơ minh họa này.
