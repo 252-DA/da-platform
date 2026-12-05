@@ -365,6 +365,7 @@ services:
       EMBEDDER__GRPC_TARGET: embedding-service:50051
       # Tránh OOM khi chạy Docling/RapidOCR trên máy WSL2 8GB RAM với slide PDF có trang bìa ít chữ
       PARSER__PDF_PAGE_FALLBACK_ENABLED: "${PARSER__PDF_PAGE_FALLBACK_ENABLED:-false}"
+      PARSER__PDF_OCR_FALLBACK_BACKEND: "${PARSER__PDF_OCR_FALLBACK_BACKEND:-docling}"
       PARSER__PDF_STRICT_MISSING_TEXT: "${PARSER__PDF_STRICT_MISSING_TEXT:-false}"
       PARSER__PDF_SLIDE_MODE: "${PARSER__PDF_SLIDE_MODE:-auto}"
     ports:
