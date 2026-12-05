@@ -42,7 +42,23 @@
                   "title": { "type": "string", "minLength": 1 },
                   "start_ms": { "type": "integer", "minimum": 0 },
                   "end_ms": { "type": "integer", "minimum": 1 },
-                  "duration_ms": { "type": "integer", "minimum": 1 }
+                  "duration_ms": { "type": "integer", "minimum": 1 },
+                  "checkpoint": {
+                    "type": "object",
+                    "properties": {
+                      "question": { "type": "string", "minLength": 1 },
+                      "options": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 4,
+                        "items": { "type": "string", "minLength": 1 }
+                      },
+                      "correct_index": { "type": "integer", "minimum": 0, "maximum": 3 },
+                      "explanation": { "type": "string" }
+                    },
+                    "required": ["question", "options", "correct_index"],
+                    "additionalProperties": false
+                  }
                 },
                 "required": ["scene_index", "title", "start_ms", "end_ms", "duration_ms"],
                 "additionalProperties": false
