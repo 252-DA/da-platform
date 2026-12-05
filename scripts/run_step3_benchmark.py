@@ -41,8 +41,14 @@ sys.path.insert(0, str(ROOT_DIR / "worker"))
 from evaluate_content_fidelity_v2 import (  # noqa: E402
     calculate_pacing,
     calculate_sync_av,
+    check_cross_family_compliance,
     compute_3d_fidelity_scores,
 )
+from pedagogical_and_af_metrics import (  # noqa: E402
+    compute_pedagogical_code_metrics,
+    verify_template_algorithm_fidelity,
+)
+from seed_reservoir_demo import AFTER_SCRIPT, BEFORE_SCRIPT  # noqa: E402
 
 # Stub nhẹ document_chunk.shared khi chạy độc lập ngoài container
 if "document_chunk" not in sys.modules:
@@ -96,6 +102,7 @@ class DirectGeminiLLMClient:
     def __init__(self, api_key: str, model: str = "gemini-2.5-flash") -> None:
         self.api_key = api_key
         self.model = model
+        self.model_id = model
 
     def generate(self, prompt: str, system: str | None = None):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent?key={self.api_key}"
@@ -384,8 +391,17 @@ def run_real_manim_renders() -> list[dict[str, Any]]:
     return render_records
 
 
-async def run_live_gemini_experiment(tasks: list[dict[str, Any]], api_key: str, model: str) -> dict[str, Any]:
+async def run_live_gemini_experiment(
+    tasks: list[dict[str, Any]],
+    api_key: str,
+    model: str,
+    *,
+    resolution: tuple[int, int] = (640, 360),
+    fps: int = 12,
+    timeout_seconds: int = 75,
+) -> dict[str, Any]:
     """Chạy thực nghiệm Live Gemini MANIM_AUTO trên toàn bộ 8 thuật toán DSA."""
+    (ROOT_DIR / "media").mkdir(parents=True, exist_ok=True)
     llm = DirectGeminiLLMClient(api_key=api_key, model=model)
     gen = ManimGenerator(llm_client=llm)
     records = []
@@ -400,13 +416,21 @@ async def run_live_gemini_experiment(tasks: list[dict[str, Any]], api_key: str, 
             target_duration_seconds=float(t["target_duration_sec"]),
             visual_mode="MANIM_AUTO",
             max_attempts=3,
-            timeout_seconds=60,
+            timeout_seconds=timeout_seconds,
+            resolution=resolution,
+            fps=fps,
         )
         t0 = time.perf_counter()
         res = await gen.generate_scene_clip(req, out_mp4)
         elapsed = round(time.perf_counter() - t0, 2)
         if not res.success and res.error_category:
             error_counts[res.error_category] = error_counts.get(res.error_category, 0) + 1
+        probe_info: dict[str, Any] = {}
+        if res.success and Path(out_mp4).exists():
+            try:
+                probe_info = probe_mp4(Path(out_mp4))
+            except Exception:
+                probe_info = {}
         records.append(
             {
                 "task_id": t["task_id"],
@@ -418,6 +442,7 @@ async def run_live_gemini_experiment(tasks: list[dict[str, Any]], api_key: str, 
                 "fallback_triggered": not res.success,
                 "error_category": res.error_category,
                 "elapsed_sec": elapsed,
+                **probe_info,
             }
         )
 
@@ -428,6 +453,7 @@ async def run_live_gemini_experiment(tasks: list[dict[str, Any]], api_key: str, 
     return {
         "mode": "LIVE_GEMINI",
         "model": model,
+        "resolution": f"{resolution[0]}x{resolution[1]}@{fps}",
         "total_tasks": n,
         "pass_at_1_rate_pct": round(p1 / n * 100.0, 1),
         "pass_at_3_rate_pct": round(p3 / n * 100.0, 1),
@@ -464,10 +490,42 @@ def spearman_rho(xs: list[float], ys: list[float]) -> float:
     return pearson_r(_rank(xs), _rank(ys))
 
 
-def run_experiment_2_abc(tasks: list[dict[str, Any]]) -> dict[str, Any]:
+def _audit_cross_family_judge(generator_model: str, judge_model: str | None) -> dict[str, Any]:
+    """Kiểm tra có API key nhà cung cấp khác họ model sinh để chạy VLM Judge hay chưa (AGENTS.md §6)."""
+    second_provider_keys = [
+        name
+        for name in ("OPENAI_API_KEY", "DEEPSEEK_API_KEY", "ANTHROPIC_API_KEY", "OPENROUTER_API_KEY", "JUDGE_API_KEY")
+        if (os.getenv(name) or "").strip()
+    ]
+    effective_judge = judge_model or ("gpt-4o-mini" if second_provider_keys else generator_model)
+    compliance = check_cross_family_compliance(generator_model, effective_judge)
+    if not second_provider_keys:
+        return {
+            "status": "BLOCKED_MISSING_SECOND_PROVIDER_KEY",
+            "available_second_providers": [],
+            "compliance": check_cross_family_compliance(generator_model, generator_model),
+            "note": (
+                "Môi trường hiện chỉ có GEMINI_API_KEY; chưa có key OpenAI/DeepSeek/Anthropic "
+                "nên không dùng Gemini tự chấm để tuân thủ AGENTS.md §6."
+            ),
+        }
+    return {
+        "status": "READY" if compliance["compliant_with_agents_s6"] else "SAME_FAMILY_WARNING",
+        "available_second_providers": second_provider_keys,
+        "compliance": compliance,
+    }
+
+
+def run_experiment_2_abc(
+    tasks: list[dict[str, Any]],
+    *,
+    generator_model: str = "gemini-2.5-flash",
+    judge_model: str | None = None,
+) -> dict[str, Any]:
     """
     Thực nghiệm 2 — Đối chứng A/B/C trên khung 3 chiều chuẩn hóa có Animation Fidelity (AF):
     S_visual_hybrid = (0.40 * VP + 0.30 * Sync_AV + 0.30 * AF) * 100
+    (Ghi chú rõ: bộ metrics_by_group trong JSON là calibration minh họa công thức.)
     """
     groups = ["slide_only", "manim_auto", "template_upper"]
     group_labels = {
@@ -568,6 +626,14 @@ def run_experiment_2_abc(tasks: list[dict[str, Any]]) -> dict[str, Any]:
     human_mean = [round((a + b) / 2.0, 2) for a, b in zip(rater1, rater2)]
 
     return {
+        "data_provenance": "CALIBRATION_ILLUSTRATIVE_HAND_ENTERED_NOT_MEASURED",
+        "disclaimer": (
+            "Bảng A/B/C bên dưới là minh họa công thức từ metrics_by_group hiệu chỉnh tay trong "
+            "dsa_algorithms_benchmark.json, KHÔNG phải số đo thực nghiệm tự động. Số đo thật nằm ở "
+            "experiment_1_live_gemini, experiment_3_code_verified_af_and_sync và "
+            "experiment_4_before_after_reservoir_pedagogy."
+        ),
+        "cross_family_judge_audit": _audit_cross_family_judge(generator_model, judge_model),
         "formula_visual_hybrid": "S_visual = (0.40 * VP + 0.30 * Sync_AV + 0.30 * AF) * 100",
         "total_topics": len(tasks),
         "total_evaluated_videos": len(tasks) * 3,
@@ -575,7 +641,7 @@ def run_experiment_2_abc(tasks: list[dict[str, Any]]) -> dict[str, Any]:
         "deltas": deltas,
         "per_task_results": per_task_rows,
         "correlation_check_template": {
-            "note": "Khung tính toán tự động Pearson r & Spearman rho (sẵn sàng thay vector điểm thật từ 2-3 GV chấm chéo)",
+            "note": "Khung tính toán tự động Pearson r & Spearman rho (chưa có dữ liệu chấm tay từ 2-3 GV; vector dưới chỉ kiểm công thức)",
             "pearson_auto_vs_human_mean": pearson_r(auto_all, human_mean),
             "spearman_auto_vs_human_mean": spearman_rho(auto_all, human_mean),
             "inter_rater_pearson_r1_vs_r2": pearson_r(rater1, rater2),
@@ -583,22 +649,57 @@ def run_experiment_2_abc(tasks: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def run_experiment_4_before_after_pedagogy(exp3_af: dict[str, Any]) -> dict[str, Any]:
+    """So sánh định lượng bằng code giữa BEFORE_SCRIPT vs AFTER_SCRIPT (Reservoir Sampling)."""
+    reservoir_rec = next(
+        (r for r in exp3_af.get("templates", []) if r.get("template") == "reservoir_sampling"),
+        None,
+    )
+    after_drift = float(reservoir_rec["max_av_drift_ms"]) if reservoir_rec else None
+    before_metrics = compute_pedagogical_code_metrics(BEFORE_SCRIPT, max_av_drift_ms=None)
+    after_metrics = compute_pedagogical_code_metrics(AFTER_SCRIPT, max_av_drift_ms=after_drift)
+    return {
+        "topic": "Reservoir Sampling — Before vs After (Chặng 3)",
+        "before": before_metrics,
+        "after": after_metrics,
+        "deltas": {
+            "pedagogical_code_score_delta": round(
+                after_metrics["pedagogical_code_score"] - before_metrics["pedagogical_code_score"], 2
+            ),
+            "text_only_ratio_reduction": round(
+                before_metrics["text_only_scene_ratio"] - after_metrics["text_only_scene_ratio"], 3
+            ),
+            "conversational_ratio_gain": round(
+                after_metrics["conversational_pronoun_ratio"] - before_metrics["conversational_pronoun_ratio"], 3
+            ),
+            "checkpoints_added": after_metrics["checkpoint_count"] - before_metrics["checkpoint_count"],
+        },
+    }
+
+
 async def main() -> None:
-    parser = argparse.ArgumentParser(description="Chạy bộ thực nghiệm Bước 3 (Chương 5)")
+    parser = argparse.ArgumentParser(description="Chạy bộ thực nghiệm Bước 3 & Chặng 4A")
     parser.add_argument("--gemini-api-key", type=str, default=os.getenv("GEMINI_API_KEY") or "")
     parser.add_argument("--model", type=str, default="gemini-2.5-flash")
-    parser.add_argument("--skip-render", action="store_true", help="Bỏ qua bước render Manim thật")
+    parser.add_argument("--judge-model", type=str, default=os.getenv("JUDGE_MODEL") or "")
+    parser.add_argument("--skip-render", action="store_true", help="Bỏ qua bước render Manim 1B")
+    parser.add_argument("--live-resolution", type=str, default="640x360", help="Độ phân giải cho MANIM_AUTO live")
+    parser.add_argument("--live-fps", type=int, default=12)
+    parser.add_argument("--live-timeout", type=int, default=75)
     args = parser.parse_args()
+
+    res_parts = args.live_resolution.lower().split("x")
+    live_res = (int(res_parts[0]), int(res_parts[1])) if len(res_parts) == 2 else (640, 360)
 
     benchmark_path = ROOT_DIR / "benchmarks" / "dsa_algorithms_benchmark.json"
     dataset = json.loads(benchmark_path.read_text(encoding="utf-8"))
     tasks = dataset["tasks"]
 
     print("=" * 80)
-    print("THỰC NGHIỆM BƯỚC 3 — ĐÁNH GIÁ MANIM_AUTO & ĐỐI CHỨNG 3 NHÓM A/B/C")
+    print("THỰC NGHIỆM BƯỚC 3 & CHẶNG 4A — ĐO THẬT + AF BẰNG CODE + CHỈ SỐ SƯ PHẠM")
     print("=" * 80)
 
-    print("[1/3] Chạy Thực nghiệm 1A: Fault-Injection Stress Suite (AST Guard + Self-Repair + Fallback)...")
+    print("[1/5] Chạy Thực nghiệm 1A: Fault-Injection Stress Suite (AST Guard + Self-Repair + Fallback)...")
     exp1_stress = await run_fault_injection_stress_suite()
     print(
         f"  -> {exp1_stress['total_scenarios']} kịch bản | Crash-free: {exp1_stress['crash_free_rate_pct']}% "
@@ -607,7 +708,7 @@ async def main() -> None:
 
     exp1_renders: list[dict[str, Any]] = []
     if not args.skip_render:
-        print("[2/3] Chạy Thực nghiệm 1B: Render Manim thực tế 1280x720 25fps (Tier 1 Templates + Pilot)...")
+        print("[2/5] Chạy Thực nghiệm 1B: Render Manim thực tế 1280x720 25fps (Tier 1 Templates + Pilot)...")
         exp1_renders = run_real_manim_renders()
         for r in exp1_renders:
             print(
@@ -617,15 +718,25 @@ async def main() -> None:
 
     exp1_live = None
     if args.gemini_api_key:
-        print(f"[2.5/3] Chạy Live Gemini MANIM_AUTO ({args.model}) trên {len(tasks)} thuật toán...")
-        exp1_live = await run_live_gemini_experiment(tasks, args.gemini_api_key, args.model)
+        print(
+            f"[2.5/5] Chạy Live Gemini MANIM_AUTO ({args.model}, {live_res[0]}x{live_res[1]}@{args.live_fps}) "
+            f"trên {len(tasks)} thuật toán..."
+        )
+        exp1_live = await run_live_gemini_experiment(
+            tasks,
+            args.gemini_api_key,
+            args.model,
+            resolution=live_res,
+            fps=args.live_fps,
+            timeout_seconds=args.live_timeout,
+        )
         print(
             f"  -> Pass@1: {exp1_live['pass_at_1_rate_pct']}% | Pass@3: {exp1_live['pass_at_3_rate_pct']}% "
             f"| Fallback: {exp1_live['fallback_rate_pct']}%"
         )
 
-    print("[3/3] Chạy Thực nghiệm 2: Đối chứng A/B/C 3 nhóm trên 8 thuật toán CO2003...")
-    exp2_abc = run_experiment_2_abc(tasks)
+    print("[3/5] Chạy Thực nghiệm 2: Hiệu chỉnh công thức A/B/C (Calibration, không phải số đo thật)...")
+    exp2_abc = run_experiment_2_abc(tasks, generator_model=args.model, judge_model=args.judge_model or None)
     for g, s in exp2_abc["summary_by_group"].items():
         print(
             f"  -> {s['label']}: S_content={s['mean_s_content']} | "
@@ -633,14 +744,39 @@ async def main() -> None:
             f"S_pedagogy={s['mean_s_pedagogy']} | CFS={s['mean_cfs']} (±{s['std_cfs']}) | Pass={s['pass_rate_pct']}%"
         )
 
+    print("[4/5] Chạy Thực nghiệm 3: Kiểm chứng AF bằng code & độ lệch A/V trên cả 7 mẫu Manim...")
+    exp3_af = verify_template_algorithm_fidelity()
+    print(
+        f"  -> {exp3_af['total_templates']} mẫu | AST valid: {exp3_af['all_ast_valid']} "
+        f"| Exact checkpoints: {exp3_af['all_checkpoints_exact']} "
+        f"| Mean AF_code={exp3_af['mean_af_code']} | Mean max_av_drift={exp3_af['mean_max_av_drift_ms']}ms"
+    )
+
+    print("[5/5] Chạy Thực nghiệm 4: Đối chiếu chỉ số sư phạm bằng code (Before vs After Reservoir Sampling)...")
+    exp4_pedagogy = run_experiment_4_before_after_pedagogy(exp3_af)
+    print(
+        f"  -> Before score={exp4_pedagogy['before']['pedagogical_code_score']} "
+        f"| After score={exp4_pedagogy['after']['pedagogical_code_score']} "
+        f"(+{exp4_pedagogy['deltas']['pedagogical_code_score_delta']})"
+    )
+
+    out_path = ROOT_DIR / "benchmarks" / "step3_benchmark_results.json"
+    if args.skip_render and not exp1_renders and out_path.exists():
+        try:
+            prev_data = json.loads(out_path.read_text(encoding="utf-8"))
+            exp1_renders = prev_data.get("experiment_1_real_manim_renders") or []
+        except Exception:
+            exp1_renders = []
+
     out_payload = {
         "benchmark_name": dataset["benchmark_name"],
         "experiment_1_fault_injection": exp1_stress,
         "experiment_1_real_manim_renders": exp1_renders,
         "experiment_1_live_gemini": exp1_live,
         "experiment_2_abc_comparison": exp2_abc,
+        "experiment_3_code_verified_af_and_sync": exp3_af,
+        "experiment_4_before_after_reservoir_pedagogy": exp4_pedagogy,
     }
-    out_path = ROOT_DIR / "benchmarks" / "step3_benchmark_results.json"
     out_path.write_text(json.dumps(out_payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n[DONE] Đã lưu toàn bộ kết quả thực nghiệm tại: {out_path}")
 

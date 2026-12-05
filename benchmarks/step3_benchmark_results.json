@@ -106,8 +106,163 @@
       "codec": "h264"
     }
   ],
-  "experiment_1_live_gemini": null,
+  "experiment_1_live_gemini": {
+    "mode": "LIVE_GEMINI",
+    "model": "gemini-2.5-flash",
+    "resolution": "640x360@12",
+    "total_tasks": 8,
+    "pass_at_1_rate_pct": 100.0,
+    "pass_at_3_rate_pct": 100.0,
+    "fallback_rate_pct": 0.0,
+    "error_distribution": {},
+    "records": [
+      {
+        "task_id": "DSA_01",
+        "algorithm": "Straight Insertion Sort",
+        "success": true,
+        "attempts": 1,
+        "pass_at_1": true,
+        "pass_at_3": true,
+        "fallback_triggered": false,
+        "error_category": null,
+        "elapsed_sec": 35.66,
+        "duration_sec": 26.17,
+        "size_kb": 437.2,
+        "resolution": "640x360",
+        "fps": "12/1",
+        "codec": "h264"
+      },
+      {
+        "task_id": "DSA_02",
+        "algorithm": "Merge Sort",
+        "success": true,
+        "attempts": 1,
+        "pass_at_1": true,
+        "pass_at_3": true,
+        "fallback_triggered": false,
+        "error_category": null,
+        "elapsed_sec": 18.45,
+        "duration_sec": 16.0,
+        "size_kb": 219.1,
+        "resolution": "640x360",
+        "fps": "12/1",
+        "codec": "h264"
+      },
+      {
+        "task_id": "DSA_03",
+        "algorithm": "QuickSort (Lomuto Partition)",
+        "success": true,
+        "attempts": 1,
+        "pass_at_1": true,
+        "pass_at_3": true,
+        "fallback_triggered": false,
+        "error_category": null,
+        "elapsed_sec": 21.26,
+        "duration_sec": 20.08,
+        "size_kb": 251.7,
+        "resolution": "640x360",
+        "fps": "12/1",
+        "codec": "h264"
+      },
+      {
+        "task_id": "DSA_04",
+        "algorithm": "Selection Sort",
+        "success": true,
+        "attempts": 1,
+        "pass_at_1": true,
+        "pass_at_3": true,
+        "fallback_triggered": false,
+        "error_category": null,
+        "elapsed_sec": 18.42,
+        "duration_sec": 14.75,
+        "size_kb": 194.9,
+        "resolution": "640x360",
+        "fps": "12/1",
+        "codec": "h264"
+      },
+      {
+        "task_id": "DSA_05",
+        "algorithm": "Bubble Sort",
+        "success": true,
+        "attempts": 1,
+        "pass_at_1": true,
+        "pass_at_3": true,
+        "fallback_triggered": false,
+        "error_category": null,
+        "elapsed_sec": 19.81,
+        "duration_sec": 16.42,
+        "size_kb": 209.8,
+        "resolution": "640x360",
+        "fps": "12/1",
+        "codec": "h264"
+      },
+      {
+        "task_id": "DSA_06",
+        "algorithm": "Binary Search",
+        "success": true,
+        "attempts": 1,
+        "pass_at_1": true,
+        "pass_at_3": true,
+        "fallback_triggered": false,
+        "error_category": null,
+        "elapsed_sec": 16.58,
+        "duration_sec": 14.0,
+        "size_kb": 153.9,
+        "resolution": "640x360",
+        "fps": "12/1",
+        "codec": "h264"
+      },
+      {
+        "task_id": "DSA_07",
+        "algorithm": "Stack (LIFO Push/Pop)",
+        "success": true,
+        "attempts": 1,
+        "pass_at_1": true,
+        "pass_at_3": true,
+        "fallback_triggered": false,
+        "error_category": null,
+        "elapsed_sec": 28.36,
+        "duration_sec": 15.0,
+        "size_kb": 236.1,
+        "resolution": "640x360",
+        "fps": "12/1",
+        "codec": "h264"
+      },
+      {
+        "task_id": "DSA_08",
+        "algorithm": "Queue (FIFO Enqueue/Dequeue)",
+        "success": true,
+        "attempts": 1,
+        "pass_at_1": true,
+        "pass_at_3": true,
+        "fallback_triggered": false,
+        "error_category": null,
+        "elapsed_sec": 23.02,
+        "duration_sec": 14.83,
+        "size_kb": 206.9,
+        "resolution": "640x360",
+        "fps": "12/1",
+        "codec": "h264"
+      }
+    ]
+  },
   "experiment_2_abc_comparison": {
+    "data_provenance": "CALIBRATION_ILLUSTRATIVE_HAND_ENTERED_NOT_MEASURED",
+    "disclaimer": "Bảng A/B/C bên dưới là minh họa công thức từ metrics_by_group hiệu chỉnh tay trong dsa_algorithms_benchmark.json, KHÔNG phải số đo thực nghiệm tự động. Số đo thật nằm ở experiment_1_live_gemini, experiment_3_code_verified_af_and_sync và experiment_4_before_after_reservoir_pedagogy.",
+    "cross_family_judge_audit": {
+      "status": "BLOCKED_MISSING_SECOND_PROVIDER_KEY",
+      "available_second_providers": [],
+      "compliance": {
+        "generator_model": "gemini-2.5-flash",
+        "generator_family": "google",
+        "judge_model": "gemini-2.5-flash",
+        "judge_family": "google",
+        "same_family": true,
+        "compliant_with_agents_s6": false,
+        "warning": "Giám khảo 'gemini-2.5-flash' (google) cùng họ với model sinh 'gemini-2.5-flash' (google); vi phạm AGENTS.md §6."
+      },
+      "note": "Môi trường hiện chỉ có GEMINI_API_KEY; chưa có key OpenAI/DeepSeek/Anthropic nên không dùng Gemini tự chấm để tuân thủ AGENTS.md §6."
+    },
     "formula_visual_hybrid": "S_visual = (0.40 * VP + 0.30 * Sync_AV + 0.30 * AF) * 100",
     "total_topics": 8,
     "total_evaluated_videos": 24,
@@ -426,10 +581,177 @@
       }
     ],
     "correlation_check_template": {
-      "note": "Khung tính toán tự động Pearson r & Spearman rho (sẵn sàng thay vector điểm thật từ 2-3 GV chấm chéo)",
+      "note": "Khung tính toán tự động Pearson r & Spearman rho (chưa có dữ liệu chấm tay từ 2-3 GV; vector dưới chỉ kiểm công thức)",
       "pearson_auto_vs_human_mean": 0.9996,
       "spearman_auto_vs_human_mean": 0.9965,
       "inter_rater_pearson_r1_vs_r2": 0.9763
+    }
+  },
+  "experiment_3_code_verified_af_and_sync": {
+    "total_templates": 7,
+    "all_ast_valid": true,
+    "all_checkpoints_exact": true,
+    "mean_af_code": 1.0,
+    "mean_max_av_drift_ms": 57.14,
+    "mean_sync_av_code": 0.9943,
+    "templates": [
+      {
+        "template": "insertion_sort",
+        "step_count": 7,
+        "total_tts_duration_sec": 44.78,
+        "max_av_drift_ms": 54.0,
+        "sync_av_code": 0.9946,
+        "af_code": 1.0,
+        "checks": {
+          "ast_valid": true,
+          "steps_non_empty": true,
+          "checkpoint_valid": true,
+          "source_has_finish_step": true,
+          "ground_truth_state": true
+        },
+        "checkpoint_answer": "Vị trí [0]"
+      },
+      {
+        "template": "merge_sort",
+        "step_count": 11,
+        "total_tts_duration_sec": 74.95,
+        "max_av_drift_ms": 52.0,
+        "sync_av_code": 0.9948,
+        "af_code": 1.0,
+        "checks": {
+          "ast_valid": true,
+          "steps_non_empty": true,
+          "checkpoint_valid": true,
+          "source_has_finish_step": true,
+          "ground_truth_state": true
+        },
+        "checkpoint_answer": "3"
+      },
+      {
+        "template": "selection_sort",
+        "step_count": 7,
+        "total_tts_duration_sec": 53.64,
+        "max_av_drift_ms": 70.0,
+        "sync_av_code": 0.993,
+        "af_code": 1.0,
+        "checks": {
+          "ast_valid": true,
+          "steps_non_empty": true,
+          "checkpoint_valid": true,
+          "source_has_finish_step": true,
+          "ground_truth_state": true
+        },
+        "checkpoint_answer": "8"
+      },
+      {
+        "template": "bubble_sort",
+        "step_count": 6,
+        "total_tts_duration_sec": 46.49,
+        "max_av_drift_ms": 68.0,
+        "sync_av_code": 0.9932,
+        "af_code": 1.0,
+        "checks": {
+          "ast_valid": true,
+          "steps_non_empty": true,
+          "checkpoint_valid": true,
+          "source_has_finish_step": true,
+          "ground_truth_state": true
+        },
+        "checkpoint_answer": "52"
+      },
+      {
+        "template": "quicksort",
+        "step_count": 6,
+        "total_tts_duration_sec": 45.84,
+        "max_av_drift_ms": 60.0,
+        "sync_av_code": 0.994,
+        "af_code": 1.0,
+        "checks": {
+          "ast_valid": true,
+          "steps_non_empty": true,
+          "checkpoint_valid": true,
+          "source_has_finish_step": true,
+          "ground_truth_state": true
+        },
+        "checkpoint_answer": "Vị trí [2]"
+      },
+      {
+        "template": "reservoir_sampling",
+        "step_count": 6,
+        "total_tts_duration_sec": 71.45,
+        "max_av_drift_ms": 48.0,
+        "sync_av_code": 0.9952,
+        "af_code": 1.0,
+        "checks": {
+          "ast_valid": true,
+          "steps_non_empty": true,
+          "checkpoint_valid": true,
+          "source_has_finish_step": true,
+          "steps_exact_6": true,
+          "ground_truth_state": true
+        },
+        "checkpoint_answer": "5/6"
+      },
+      {
+        "template": "mapreduce_flow",
+        "step_count": 5,
+        "total_tts_duration_sec": 43.49,
+        "max_av_drift_ms": 48.0,
+        "sync_av_code": 0.9952,
+        "af_code": 1.0,
+        "checks": {
+          "ast_valid": true,
+          "steps_non_empty": true,
+          "checkpoint_valid": true,
+          "source_has_finish_step": true,
+          "steps_exact_5": true,
+          "ground_truth_state": true
+        },
+        "checkpoint_answer": "spark: [1, 1]"
+      }
+    ]
+  },
+  "experiment_4_before_after_reservoir_pedagogy": {
+    "topic": "Reservoir Sampling — Before vs After (Chặng 3)",
+    "before": {
+      "scene_count": 6,
+      "has_predict_scene": false,
+      "roles_present": [],
+      "checkpoint_count": 0,
+      "has_checkpoint": false,
+      "text_only_scene_count": 6,
+      "text_only_scene_ratio": 1.0,
+      "max_words_on_screen": 27,
+      "avg_words_on_screen": 17.8,
+      "conversational_pronoun_ratio": 0.0,
+      "max_av_drift_ms": null,
+      "pedagogical_code_score": 15.0
+    },
+    "after": {
+      "scene_count": 5,
+      "has_predict_scene": true,
+      "roles_present": [
+        "hook",
+        "explain",
+        "predict",
+        "reveal",
+        "recap"
+      ],
+      "checkpoint_count": 1,
+      "has_checkpoint": true,
+      "text_only_scene_count": 4,
+      "text_only_scene_ratio": 0.8,
+      "max_words_on_screen": 35,
+      "avg_words_on_screen": 27.6,
+      "conversational_pronoun_ratio": 0.8,
+      "max_av_drift_ms": 48.0,
+      "pedagogical_code_score": 81.0
+    },
+    "deltas": {
+      "pedagogical_code_score_delta": 66.0,
+      "text_only_ratio_reduction": 0.2,
+      "conversational_ratio_gain": 0.8,
+      "checkpoints_added": 1
     }
   }
 }

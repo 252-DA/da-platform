@@ -281,6 +281,123 @@ def call_gemini_judge(
         return None
 
 
+def resolve_judge_family(model_name: str | None) -> str:
+    """Phân loại họ model để kiểm tra tính độc lập giữa model sinh và model chấm (AGENTS.md §6)."""
+    low = str(model_name or "").strip().lower()
+    if not low:
+        return "unknown"
+    if "gemini" in low or "gemma" in low:
+        return "google"
+    if "gpt" in low or low.startswith(("o1", "o3", "o4")):
+        return "openai"
+    if "claude" in low:
+        return "anthropic"
+    if "deepseek" in low:
+        return "deepseek"
+    if "qwen" in low:
+        return "qwen"
+    if "llama" in low:
+        return "meta"
+    return low.split("-", 1)[0].split("/", 1)[0]
+
+
+def check_cross_family_compliance(
+    generator_model: str | None,
+    judge_model: str | None,
+) -> dict[str, Any]:
+    """Kiểm tra giám khảo có khác họ với model sinh code Manim theo quy ước AGENTS.md §6 hay không."""
+    gen_family = resolve_judge_family(generator_model)
+    judge_family = resolve_judge_family(judge_model)
+    same_family = (
+        gen_family != "unknown"
+        and judge_family != "unknown"
+        and gen_family == judge_family
+    )
+    compliant = (gen_family != "unknown" and judge_family != "unknown" and not same_family)
+    warning = None
+    if same_family:
+        warning = (
+            f"Giám khảo '{judge_model}' ({judge_family}) cùng họ với model sinh "
+            f"'{generator_model}' ({gen_family}); vi phạm AGENTS.md §6."
+        )
+    elif not compliant:
+        warning = "Không xác định được họ model của một hoặc cả hai phía."
+    return {
+        "generator_model": generator_model,
+        "generator_family": gen_family,
+        "judge_model": judge_model,
+        "judge_family": judge_family,
+        "same_family": same_family,
+        "compliant_with_agents_s6": compliant,
+        "warning": warning,
+    }
+
+
+def call_openai_compatible_judge(
+    api_key: str,
+    prompt: str,
+    *,
+    base_url: str = "https://api.openai.com/v1",
+    model: str = "gpt-4o-mini",
+    image_paths: list[str] | None = None,
+) -> dict[str, Any] | None:
+    """Gọi giám khảo chuẩn OpenAI-compatible (OpenAI / DeepSeek / OpenRouter) trả về JSON."""
+    endpoint = base_url.rstrip("/") + "/chat/completions"
+    content: list[dict[str, Any]] | str
+    if image_paths:
+        import base64
+
+        content_parts: list[dict[str, Any]] = [{"type": "text", "text": prompt}]
+        for img_path in image_paths:
+            if os.path.exists(img_path):
+                ext = os.path.splitext(img_path)[1].lower().lstrip(".")
+                mime = "image/jpeg" if ext in ("jpg", "jpeg") else ("image/png" if ext == "png" else f"image/{ext}")
+                with open(img_path, "rb") as f:
+                    b64_data = base64.b64encode(f.read()).decode("utf-8")
+                content_parts.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64_data}"}})
+        content = content_parts
+    else:
+        content = prompt
+
+    payload = {
+        "model": model,
+        "temperature": 0.1,
+        "response_format": {"type": "json_object"},
+        "messages": [{"role": "user", "content": content}],
+    }
+    req = urllib.request.Request(
+        endpoint,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            raw_text = data["choices"][0]["message"]["content"]
+            return json.loads(raw_text)
+    except Exception as e:
+        print(f"[CẢNH BÁO] Không thể kết nối OpenAI-compatible Judge ({e}).", file=sys.stderr)
+        return None
+
+
+def evaluate_script_pedagogical_metrics(
+    script: dict[str, Any],
+    *,
+    max_av_drift_ms: float | None = None,
+) -> dict[str, Any]:
+    """Đánh giá chỉ số sư phạm trực tiếp bằng code (role predict, checkpoint, text ratio, A/V drift)."""
+    scripts_dir = os.path.dirname(os.path.abspath(__file__))
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from pedagogical_and_af_metrics import compute_pedagogical_code_metrics
+
+    return compute_pedagogical_code_metrics(script, max_av_drift_ms=max_av_drift_ms)
+
+
 def evaluate_sample_insertion_sort() -> FidelityEvaluationResult:
     """
     Đánh giá thực nghiệm thí điểm trên Slide 10-17 và 27 (Straight Insertion Sort).
