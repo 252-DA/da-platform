@@ -442,6 +442,7 @@ services:
       LEARNING_CONTEXT_MCP_URL: http://mcp-service:8001/mcp
       LEARNING_CONTEXT_MCP_TIMEOUT_SECONDS: "30"
       LEARNING_CONTEXT_MCP_FALLBACK_TO_LOCAL: "true"
+      VIDEO_MCP_URL: "${VIDEO_MCP_URL:-}"
     ports:
       - "8084:8084"
       - "9094:9094"
