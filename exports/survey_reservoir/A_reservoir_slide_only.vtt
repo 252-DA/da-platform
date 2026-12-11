@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.382
+Làm sao để xử lý luồng dữ liệu khi
+
+00:00:02.382 --> 00:00:05.000
+không thể lưu toàn bộ vào bộ nhớ chính.
+
+00:00:05.000 --> 00:00:07.347
+Chúng ta cần một thuật toán chọn mẫu
+
+00:00:07.347 --> 00:00:09.212
+phù hợp với giới hạn bộ nhớ.
+
+00:00:09.780 --> 00:00:13.430
+Có ba nhóm thuật toán chính cho luồng dữ liệu là lấy mẫu,
+
+00:00:13.430 --> 00:00:15.992
+lọc phần tử và đếm số phần tử phân biệt.
+
+00:00:16.500 --> 00:00:19.941
+Kỹ thuật đầu tiên là lấy mẫu theo tỉ lệ cố định bằng cách
+
+00:00:19.941 --> 00:00:23.262
+dùng hàm băm chia đều vào 10 ngăn và giữ lại ngăn số 0.
+
+00:00:23.780 --> 00:00:27.354
+Kỹ thuật thứ hai là Reservoir sampling giữ kích thước cố
+
+00:00:27.354 --> 00:00:29.907
+định bằng cách lưu s phần tử đầu rồi giữ
+
+00:00:29.907 --> 00:00:32.205
+phần tử thứ n với xác suất s trên n.
+
+00:00:32.740 --> 00:00:35.939
+Theo giả thiết quy nạp ở bước n mỗi phần tử nằm
+
+00:00:35.939 --> 00:00:39.138
+trong hộp với xác suất s trên n và sống sót qua
+
+00:00:39.138 --> 00:00:42.065
+bước n cộng 1 với xác suất n trên n cộng 1.
+
+00:00:42.580 --> 00:00:45.915
+Tóm lại chúng ta có hai kỹ thuật lấy mẫu trên luồng tùy vào
+
+00:00:45.915 --> 00:00:48.968
+bài toán cần giữ tỉ lệ hay giữ kích thước hộp cố định.

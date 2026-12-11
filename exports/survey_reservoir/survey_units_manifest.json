@@ -1,0 +1,72 @@
+{
+  "course_id": "01a1f94a-71e6-7c70-97a8-eade510d71d2",
+  "units": [
+    {
+      "key": "A",
+      "title": "[Khảo sát A] Reservoir Sampling — Slide tĩnh (Không Manim)",
+      "micro_content_id": "61fc253a-3db6-49fe-8f73-816a483a54cd",
+      "asset_id": "6953c6ac-0357-4d70-bcdd-05fb81ef509a",
+      "status": "PUBLISHED",
+      "video_status": "READY",
+      "duration_ms": 49446,
+      "size_bytes": 1196468,
+      "mp4_object_key": "micro-content/01a1f94a-71e6-7c70-97a8-eade510d71d2/61fc253a-3db6-49fe-8f73-816a483a54cd/ai-cc6667a5-9deb-499f-9299-9bf690bc84d3.mp4",
+      "vtt_object_key": "micro-content/01a1f94a-71e6-7c70-97a8-eade510d71d2/61fc253a-3db6-49fe-8f73-816a483a54cd/ai-cc6667a5-9deb-499f-9299-9bf690bc84d3.vtt",
+      "exported_mp4": "D:\\DATN\\DA\\exports\\survey_reservoir\\A_reservoir_slide_only.mp4",
+      "exported_vtt": "D:\\DATN\\DA\\exports\\survey_reservoir\\A_reservoir_slide_only.vtt",
+      "learn_url": "http://localhost:3001/learn/micro-content/61fc253a-3db6-49fe-8f73-816a483a54cd",
+      "edit_url": "http://localhost:3001/manage/micro-content/61fc253a-3db6-49fe-8f73-816a483a54cd/edit",
+      "checkpoint_info": null
+    },
+    {
+      "key": "B",
+      "title": "[Khảo sát B] Reservoir Sampling — Hoạt ảnh Manim (Không Checkpoint)",
+      "micro_content_id": "814c490f-80f1-4130-a894-027ae5b48430",
+      "asset_id": "7c3228d1-b592-4ed8-a8bc-6ef33cf9fdfa",
+      "status": "PUBLISHED",
+      "video_status": "READY",
+      "duration_ms": 101678,
+      "size_bytes": 3079537,
+      "mp4_object_key": "micro-content/01a1f94a-71e6-7c70-97a8-eade510d71d2/814c490f-80f1-4130-a894-027ae5b48430/ai-5e020c3a-fc67-441b-b42c-70bffbf19bb2.mp4",
+      "vtt_object_key": "micro-content/01a1f94a-71e6-7c70-97a8-eade510d71d2/814c490f-80f1-4130-a894-027ae5b48430/ai-5e020c3a-fc67-441b-b42c-70bffbf19bb2.vtt",
+      "exported_mp4": "D:\\DATN\\DA\\exports\\survey_reservoir\\B_reservoir_manim_only.mp4",
+      "exported_vtt": "D:\\DATN\\DA\\exports\\survey_reservoir\\B_reservoir_manim_only.vtt",
+      "learn_url": "http://localhost:3001/learn/micro-content/814c490f-80f1-4130-a894-027ae5b48430",
+      "edit_url": "http://localhost:3001/manage/micro-content/814c490f-80f1-4130-a894-027ae5b48430/edit",
+      "checkpoint_info": null
+    },
+    {
+      "key": "C",
+      "title": "[Khảo sát C] Reservoir Sampling — Hoạt ảnh Manim + Điểm dừng Checkpoint",
+      "micro_content_id": "f2170818-3049-4316-8984-0c64df163163",
+      "asset_id": "6cb3a30a-32f9-4c42-a396-bc3b15d66166",
+      "status": "PUBLISHED",
+      "video_status": "READY",
+      "duration_ms": 105983,
+      "size_bytes": 3211043,
+      "mp4_object_key": "micro-content/01a1f94a-71e6-7c70-97a8-eade510d71d2/f2170818-3049-4316-8984-0c64df163163/ai-3df857ff-5f61-4590-a909-94fd4559b1a1.mp4",
+      "vtt_object_key": "micro-content/01a1f94a-71e6-7c70-97a8-eade510d71d2/f2170818-3049-4316-8984-0c64df163163/ai-3df857ff-5f61-4590-a909-94fd4559b1a1.vtt",
+      "exported_mp4": "D:\\DATN\\DA\\exports\\survey_reservoir\\C_reservoir_manim_checkpoint.mp4",
+      "exported_vtt": "D:\\DATN\\DA\\exports\\survey_reservoir\\C_reservoir_manim_checkpoint.vtt",
+      "learn_url": "http://localhost:3001/learn/micro-content/f2170818-3049-4316-8984-0c64df163163",
+      "edit_url": "http://localhost:3001/manage/micro-content/f2170818-3049-4316-8984-0c64df163163/edit",
+      "checkpoint_info": {
+        "scene_index": 2,
+        "title": "Tweet thứ 6 gõ cửa hộp 5 ô",
+        "start_ms": 23160,
+        "end_ms": 37600,
+        "checkpoint": {
+          "options": [
+            "1/6",
+            "1/2",
+            "5/6",
+            "1/5"
+          ],
+          "question": "Tweet thứ 6 đi tới hộp mẫu kích thước 5 ô. Theo bạn nên giữ nó với xác suất bao nhiêu để cả 6 tweet có cơ hội như nhau?",
+          "explanation": "Giữ tweet thứ 6 với xác suất s/n = 5/6; nếu được giữ, nó thay thế ngẫu nhiên 1 trong 5 tweet cũ đang nằm trong hộp.",
+          "correct_index": 2
+        }
+      }
+    }
+  ]
+}

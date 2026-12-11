@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:03.887
+Mỗi giây có hàng nghìn tweet chạy qua trước mắt chúng ta,
+
+00:00:03.887 --> 00:00:06.545
+nhưng máy của bạn chỉ có đúng năm ô nhớ.
+
+00:00:06.545 --> 00:00:08.968
+Làm sao để năm tweet giữ lại là một
+
+00:00:08.968 --> 00:00:11.441
+mẫu công bằng của cả luồng dữ liệu?
+
+00:00:12.020 --> 00:00:15.795
+Cách đầu tiên là dùng hàm băm giữ một trong mười phần tử.
+
+00:00:15.795 --> 00:00:17.109
+Cách này công bằng đấy,
+
+00:00:17.109 --> 00:00:20.133
+nhưng luồng dài thêm bao nhiêu thì tập mẫu của mình
+
+00:00:20.133 --> 00:00:22.683
+cũng phình to ra bấy nhiêu, dễ tràn bộ nhớ.
+
+00:00:23.260 --> 00:00:28.658
+Vậy với Reservoir Sampling, năm tweet đầu tiên mình giữ hết vào hộp.
+
+00:00:28.658 --> 00:00:30.455
+Khi tweet thứ sáu chạy tới,
+
+00:00:30.455 --> 00:00:34.559
+ta giữ nó với xác suất bao nhiêu để mọi tweet vẫn công bằng?
+
+00:00:34.559 --> 00:00:37.766
+Hãy cùng xem phần minh họa ngay sau đây.
+
+00:00:38.340 --> 00:00:40.703
+Mỗi giây có rất nhiều dữ liệu chạy qua,
+
+00:00:40.703 --> 00:00:43.732
+nhưng bộ nhớ của mình chỉ giữ đúng 5 ô. Làm sao để
+
+00:00:43.732 --> 00:00:46.640
+5 phần tử giữ lại là mẫu công bằng của cả luồng?
+
+00:00:46.860 --> 00:00:48.514
+Với Reservoir Sampling,
+
+00:00:48.514 --> 00:00:50.743
+5 phần tử đầu tiên khi mới chạy
+
+00:00:50.743 --> 00:00:52.972
+vào luồng mình giữ hết vào 5 ô.
+
+00:00:53.456 --> 00:00:55.358
+Chú ý bước trọng tâm:
+
+00:00:55.358 --> 00:00:58.619
+phần tử T6 là phần tử thứ 6 vừa tới.
+
+00:00:58.619 --> 00:01:00.944
+Ta giữ nó với xác suất 5 phần 6,
+
+00:01:00.944 --> 00:01:04.433
+và nếu giữ thì thay ngẫu nhiên một ô trong hộp.
+
+00:01:04.752 --> 00:01:06.848
+Khi n tăng nhanh lên 100 rồi 1000,
+
+00:01:06.848 --> 00:01:09.314
+xác suất 5 trên n thu nhỏ dần khiến phần
+
+00:01:09.314 --> 00:01:11.780
+tử mới càng về sau càng khó vào hộp hơn,
+
+00:01:11.780 --> 00:01:13.444
+nhưng không bao giờ bằng 0.
+
+00:01:13.872 --> 00:01:16.446
+Theo dõi một phần tử cũ trong hộp:
+
+00:01:16.446 --> 00:01:18.944
+xác suất đang có mặt là 5 phần n,
+
+00:01:18.944 --> 00:01:21.745
+nhân với xác suất sống sót qua lượt n
+
+00:01:21.745 --> 00:01:23.713
+cộng 1 là n trên n cộng 1,
+
+00:01:23.713 --> 00:01:25.681
+đúng bằng 5 trên n cộng 1.
+
+00:01:26.072 --> 00:01:29.051
+Nhờ vậy, mọi phần tử trong luồng đều có
+
+00:01:29.051 --> 00:01:31.725
+cơ hội như nhau đúng bằng 5 trên n.
+
+00:01:32.420 --> 00:01:35.921
+Chốt lại một câu nhé: giữ hết s phần tử đầu,
+
+00:01:35.921 --> 00:01:38.467
+phần tử thứ n giữ với xác suất s
+
+00:01:38.467 --> 00:01:41.252
+trên n và thay ngẫu nhiên một ô cũ.
