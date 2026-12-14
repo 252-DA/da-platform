@@ -1,0 +1,9 @@
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	# Tăng giới hạn kích thước upload nếu cần (Caddy mặc định không giới hạn body,
+	# giữ timeout truyền trực tiếp cho SSE / HTTP Range video streaming).
+	reverse_proxy web:3000 {
+		flush_interval -1
+	}
+}
