@@ -1,0 +1,867 @@
+{
+  "meta": {
+    "label": "ec2-loopback",
+    "base_url": "http://127.0.0.1",
+    "timestamp_utc": "2026-12-15T11:54:06.672069+00:00",
+    "concurrency_levels": [
+      1,
+      5,
+      10,
+      20,
+      50
+    ],
+    "requests_per_level": 40,
+    "reps": 3
+  },
+  "docker_use_baseline": {
+    "captured_at_utc": "2026-12-15T11:54:09.328550+00:00",
+    "host_mem_total_mib": 7775.3,
+    "host_mem_available_mib": 1934.9,
+    "host_swap_total_mib": 4096.0,
+    "host_swap_free_mib": 3809.1,
+    "containers": [
+      {
+        "name": "da-platform-cloud-caddy-1",
+        "cpu_pct": "0.00%",
+        "mem_usage": "19.86MiB / 7.593GiB",
+        "mem_pct": "0.26%",
+        "pids": "8"
+      },
+      {
+        "name": "da-platform-cloud-content-generation-worker-1",
+        "cpu_pct": "0.05%",
+        "mem_usage": "120.3MiB / 7.593GiB",
+        "mem_pct": "1.55%",
+        "pids": "5"
+      },
+      {
+        "name": "da-platform-cloud-core-api-1",
+        "cpu_pct": "0.01%",
+        "mem_usage": "146MiB / 7.593GiB",
+        "mem_pct": "1.88%",
+        "pids": "11"
+      },
+      {
+        "name": "da-platform-cloud-document-worker-1",
+        "cpu_pct": "0.05%",
+        "mem_usage": "692.4MiB / 3GiB",
+        "mem_pct": "22.54%",
+        "pids": "21"
+      },
+      {
+        "name": "da-platform-cloud-embedding-service-1",
+        "cpu_pct": "0.18%",
+        "mem_usage": "3.567GiB / 7.593GiB",
+        "mem_pct": "46.97%",
+        "pids": "19"
+      },
+      {
+        "name": "da-platform-cloud-mcp-service-1",
+        "cpu_pct": "0.21%",
+        "mem_usage": "72.75MiB / 7.593GiB",
+        "mem_pct": "0.94%",
+        "pids": "8"
+      },
+      {
+        "name": "da-platform-cloud-micro-content-video-worker-1",
+        "cpu_pct": "0.02%",
+        "mem_usage": "415.2MiB / 7.593GiB",
+        "mem_pct": "5.34%",
+        "pids": "12"
+      },
+      {
+        "name": "da-platform-cloud-minio-1",
+        "cpu_pct": "0.03%",
+        "mem_usage": "79.52MiB / 7.593GiB",
+        "mem_pct": "1.02%",
+        "pids": "9"
+      },
+      {
+        "name": "da-platform-cloud-outbox-worker-1",
+        "cpu_pct": "0.09%",
+        "mem_usage": "162.5MiB / 7.593GiB",
+        "mem_pct": "2.09%",
+        "pids": "9"
+      },
+      {
+        "name": "da-platform-cloud-postgres-1",
+        "cpu_pct": "0.01%",
+        "mem_usage": "52.48MiB / 7.593GiB",
+        "mem_pct": "0.68%",
+        "pids": "14"
+      },
+      {
+        "name": "da-platform-cloud-qdrant-1",
+        "cpu_pct": "0.03%",
+        "mem_usage": "35.06MiB / 7.593GiB",
+        "mem_pct": "0.45%",
+        "pids": "16"
+      },
+      {
+        "name": "da-platform-cloud-redis-1",
+        "cpu_pct": "0.44%",
+        "mem_usage": "7.922MiB / 7.593GiB",
+        "mem_pct": "0.10%",
+        "pids": "6"
+      },
+      {
+        "name": "da-platform-cloud-video-mcp-1",
+        "cpu_pct": "0.01%",
+        "mem_usage": "7.609MiB / 512MiB",
+        "mem_pct": "1.49%",
+        "pids": "8"
+      },
+      {
+        "name": "da-platform-cloud-web-1",
+        "cpu_pct": "0.00%",
+        "mem_usage": "81.32MiB / 7.593GiB",
+        "mem_pct": "1.05%",
+        "pids": "11"
+      }
+    ]
+  },
+  "fixture": {
+    "micro_content_id": "01a278ec-eea0-71ed-9a63-d46aa97846e5",
+    "created_new": false,
+    "cold_render_s": null
+  },
+  "scenario_1_api_step_load": {
+    "levels": [
+      {
+        "total_requests": 120,
+        "ok_requests": 120,
+        "error_count": 0,
+        "error_rate_pct": 0.0,
+        "duration_s": 2.301,
+        "rps": 52.16,
+        "throughput_mb_s": 1.159,
+        "latency_ms": {
+          "mean": 18.96,
+          "sd": 11.52,
+          "min": 7.47,
+          "p50": 13.58,
+          "p95": 39.84,
+          "p99": 53.42,
+          "max": 60.25
+        },
+        "ttfb_ms": {
+          "p50": 13.4,
+          "p95": 39.33,
+          "p99": 52.76
+        },
+        "concurrency": 1,
+        "rps_mean_across_reps": 53.3,
+        "rps_sd_across_reps": 9.14,
+        "reps": [
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.71,
+            "rps": 56.31,
+            "throughput_mb_s": 1.251,
+            "latency_ms": {
+              "mean": 17.46,
+              "sd": 9.27,
+              "min": 7.47,
+              "p50": 13.5,
+              "p95": 33.94,
+              "p99": 38.01,
+              "max": 38.13
+            },
+            "ttfb_ms": {
+              "p50": 13.41,
+              "p95": 31.5,
+              "p99": 35.63
+            }
+          },
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.661,
+            "rps": 60.55,
+            "throughput_mb_s": 1.345,
+            "latency_ms": {
+              "mean": 16.39,
+              "sd": 10.99,
+              "min": 7.97,
+              "p50": 11.47,
+              "p95": 34.15,
+              "p99": 53.62,
+              "max": 60.25
+            },
+            "ttfb_ms": {
+              "p50": 11.26,
+              "p95": 32.86,
+              "p99": 51.06
+            }
+          },
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.93,
+            "rps": 43.03,
+            "throughput_mb_s": 0.956,
+            "latency_ms": {
+              "mean": 23.03,
+              "sd": 13.13,
+              "min": 8.47,
+              "p50": 18.83,
+              "p95": 47.43,
+              "p99": 53.37,
+              "max": 53.46
+            },
+            "ttfb_ms": {
+              "p50": 18.68,
+              "p95": 45.42,
+              "p99": 52.53
+            }
+          }
+        ]
+      },
+      {
+        "total_requests": 120,
+        "ok_requests": 120,
+        "error_count": 0,
+        "error_rate_pct": 0.0,
+        "duration_s": 1.55,
+        "rps": 77.41,
+        "throughput_mb_s": 1.72,
+        "latency_ms": {
+          "mean": 62.68,
+          "sd": 22.91,
+          "min": 25.67,
+          "p50": 59.54,
+          "p95": 105.59,
+          "p99": 116.04,
+          "max": 123.94
+        },
+        "ttfb_ms": {
+          "p50": 57.75,
+          "p95": 105.29,
+          "p99": 114.57
+        },
+        "concurrency": 5,
+        "rps_mean_across_reps": 77.98,
+        "rps_sd_across_reps": 7.96,
+        "reps": [
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.581,
+            "rps": 68.82,
+            "throughput_mb_s": 1.529,
+            "latency_ms": {
+              "mean": 70.18,
+              "sd": 25.86,
+              "min": 27.27,
+              "p50": 67.39,
+              "p95": 114.06,
+              "p99": 120.39,
+              "max": 123.94
+            },
+            "ttfb_ms": {
+              "p50": 65.35,
+              "p95": 113.79,
+              "p99": 118.62
+            }
+          },
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.48,
+            "rps": 83.26,
+            "throughput_mb_s": 1.85,
+            "latency_ms": {
+              "mean": 58.44,
+              "sd": 19.93,
+              "min": 25.67,
+              "p50": 54.14,
+              "p95": 89.16,
+              "p99": 108.72,
+              "max": 115.62
+            },
+            "ttfb_ms": {
+              "p50": 54.0,
+              "p95": 84.0,
+              "p99": 101.18
+            }
+          },
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.489,
+            "rps": 81.86,
+            "throughput_mb_s": 1.819,
+            "latency_ms": {
+              "mean": 59.42,
+              "sd": 21.18,
+              "min": 26.61,
+              "p50": 56.87,
+              "p95": 90.4,
+              "p99": 111.48,
+              "max": 116.14
+            },
+            "ttfb_ms": {
+              "p50": 56.81,
+              "p95": 89.93,
+              "p99": 108.45
+            }
+          }
+        ]
+      },
+      {
+        "total_requests": 120,
+        "ok_requests": 120,
+        "error_count": 0,
+        "error_rate_pct": 0.0,
+        "duration_s": 1.41,
+        "rps": 85.08,
+        "throughput_mb_s": 1.89,
+        "latency_ms": {
+          "mean": 111.67,
+          "sd": 40.18,
+          "min": 41.61,
+          "p50": 104.74,
+          "p95": 182.74,
+          "p99": 226.38,
+          "max": 245.48
+        },
+        "ttfb_ms": {
+          "p50": 103.59,
+          "p95": 180.97,
+          "p99": 215.97
+        },
+        "concurrency": 10,
+        "rps_mean_across_reps": 85.64,
+        "rps_sd_across_reps": 8.53,
+        "reps": [
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.423,
+            "rps": 94.57,
+            "throughput_mb_s": 2.101,
+            "latency_ms": {
+              "mean": 99.54,
+              "sd": 30.18,
+              "min": 58.59,
+              "p50": 92.02,
+              "p95": 155.93,
+              "p99": 177.36,
+              "max": 182.58
+            },
+            "ttfb_ms": {
+              "p50": 90.33,
+              "p95": 150.89,
+              "p99": 165.2
+            }
+          },
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.472,
+            "rps": 84.79,
+            "throughput_mb_s": 1.884,
+            "latency_ms": {
+              "mean": 112.59,
+              "sd": 32.81,
+              "min": 41.61,
+              "p50": 107.07,
+              "p95": 167.51,
+              "p99": 169.13,
+              "max": 169.13
+            },
+            "ttfb_ms": {
+              "p50": 104.24,
+              "p95": 151.11,
+              "p99": 158.67
+            }
+          },
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.516,
+            "rps": 77.57,
+            "throughput_mb_s": 1.723,
+            "latency_ms": {
+              "mean": 122.88,
+              "sd": 51.56,
+              "min": 52.65,
+              "p50": 122.58,
+              "p95": 224.02,
+              "p99": 238.26,
+              "max": 245.48
+            },
+            "ttfb_ms": {
+              "p50": 115.64,
+              "p95": 215.16,
+              "p99": 228.4
+            }
+          }
+        ]
+      },
+      {
+        "total_requests": 120,
+        "ok_requests": 120,
+        "error_count": 0,
+        "error_rate_pct": 0.0,
+        "duration_s": 1.349,
+        "rps": 88.97,
+        "throughput_mb_s": 1.977,
+        "latency_ms": {
+          "mean": 194.4,
+          "sd": 59.22,
+          "min": 97.74,
+          "p50": 179.78,
+          "p95": 313.22,
+          "p99": 360.64,
+          "max": 379.96
+        },
+        "ttfb_ms": {
+          "p50": 179.71,
+          "p95": 308.49,
+          "p99": 323.8
+        },
+        "concurrency": 20,
+        "rps_mean_across_reps": 90.08,
+        "rps_sd_across_reps": 12.4,
+        "reps": [
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.507,
+            "rps": 78.89,
+            "throughput_mb_s": 1.753,
+            "latency_ms": {
+              "mean": 218.87,
+              "sd": 70.11,
+              "min": 120.6,
+              "p50": 203.33,
+              "p95": 359.07,
+              "p99": 372.58,
+              "max": 379.96
+            },
+            "ttfb_ms": {
+              "p50": 200.05,
+              "p95": 323.58,
+              "p99": 345.63
+            }
+          },
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.455,
+            "rps": 87.93,
+            "throughput_mb_s": 1.954,
+            "latency_ms": {
+              "mean": 199.32,
+              "sd": 49.52,
+              "min": 106.16,
+              "p50": 193.38,
+              "p95": 277.69,
+              "p99": 288.28,
+              "max": 291.24
+            },
+            "ttfb_ms": {
+              "p50": 193.32,
+              "p95": 269.23,
+              "p99": 285.41
+            }
+          },
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.387,
+            "rps": 103.41,
+            "throughput_mb_s": 2.298,
+            "latency_ms": {
+              "mean": 165.01,
+              "sd": 42.53,
+              "min": 97.74,
+              "p50": 153.6,
+              "p95": 247.04,
+              "p99": 252.91,
+              "max": 253.71
+            },
+            "ttfb_ms": {
+              "p50": 153.13,
+              "p95": 232.61,
+              "p99": 233.44
+            }
+          }
+        ]
+      },
+      {
+        "total_requests": 120,
+        "ok_requests": 120,
+        "error_count": 0,
+        "error_rate_pct": 0.0,
+        "duration_s": 1.286,
+        "rps": 93.3,
+        "throughput_mb_s": 2.073,
+        "latency_ms": {
+          "mean": 332.8,
+          "sd": 77.76,
+          "min": 79.41,
+          "p50": 338.25,
+          "p95": 466.75,
+          "p99": 472.6,
+          "max": 473.93
+        },
+        "ttfb_ms": {
+          "p50": 330.8,
+          "p95": 461.19,
+          "p99": 467.76
+        },
+        "concurrency": 50,
+        "rps_mean_across_reps": 94.65,
+        "rps_sd_across_reps": 13.72,
+        "reps": [
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.496,
+            "rps": 80.65,
+            "throughput_mb_s": 1.792,
+            "latency_ms": {
+              "mean": 373.48,
+              "sd": 92.54,
+              "min": 79.41,
+              "p50": 398.83,
+              "p95": 471.63,
+              "p99": 473.51,
+              "max": 473.93
+            },
+            "ttfb_ms": {
+              "p50": 398.64,
+              "p95": 467.58,
+              "p99": 469.92
+            }
+          },
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.42,
+            "rps": 95.22,
+            "throughput_mb_s": 2.116,
+            "latency_ms": {
+              "mean": 333.19,
+              "sd": 62.69,
+              "min": 220.48,
+              "p50": 349.68,
+              "p95": 402.89,
+              "p99": 404.43,
+              "max": 405.06
+            },
+            "ttfb_ms": {
+              "p50": 349.54,
+              "p95": 395.32,
+              "p99": 396.5
+            }
+          },
+          {
+            "total_requests": 40,
+            "ok_requests": 40,
+            "error_count": 0,
+            "error_rate_pct": 0.0,
+            "duration_s": 0.37,
+            "rps": 108.08,
+            "throughput_mb_s": 2.401,
+            "latency_ms": {
+              "mean": 291.72,
+              "sd": 50.27,
+              "min": 143.79,
+              "p50": 286.19,
+              "p95": 348.93,
+              "p99": 352.95,
+              "max": 355.02
+            },
+            "ttfb_ms": {
+              "p50": 286.1,
+              "p95": 338.77,
+              "p99": 341.87
+            }
+          }
+        ]
+      }
+    ],
+    "usl_fit": {
+      "gamma_rps_at_1": 51.884,
+      "alpha_contention": 0.554,
+      "beta_coherency": 0.0,
+      "r_squared": 0.9846,
+      "predicted_peak_concurrency_n_star": null,
+      "predicted_peak_rps": null
+    }
+  },
+  "scenario_2_video_range_streaming": {
+    "video_total_bytes": 3619022,
+    "chunk_bytes": 524288,
+    "levels": [
+      {
+        "total_requests": 30,
+        "ok_requests": 30,
+        "error_count": 0,
+        "error_rate_pct": 0.0,
+        "duration_s": 0.41,
+        "rps": 73.21,
+        "throughput_mb_s": 36.606,
+        "latency_ms": {
+          "mean": 63.97,
+          "sd": 17.81,
+          "min": 22.04,
+          "p50": 65.18,
+          "p95": 91.87,
+          "p99": 95.15,
+          "max": 95.66
+        },
+        "ttfb_ms": {
+          "p50": 59.24,
+          "p95": 80.44,
+          "p99": 83.66
+        },
+        "concurrency": 5,
+        "http_206_count": 30
+      },
+      {
+        "total_requests": 30,
+        "ok_requests": 30,
+        "error_count": 0,
+        "error_rate_pct": 0.0,
+        "duration_s": 0.386,
+        "rps": 77.67,
+        "throughput_mb_s": 38.833,
+        "latency_ms": {
+          "mean": 118.67,
+          "sd": 23.12,
+          "min": 73.92,
+          "p50": 114.34,
+          "p95": 161.19,
+          "p99": 168.28,
+          "max": 170.09
+        },
+        "ttfb_ms": {
+          "p50": 109.92,
+          "p95": 136.58,
+          "p99": 145.63
+        },
+        "concurrency": 10,
+        "http_206_count": 30
+      },
+      {
+        "total_requests": 30,
+        "ok_requests": 30,
+        "error_count": 0,
+        "error_rate_pct": 0.0,
+        "duration_s": 0.271,
+        "rps": 110.79,
+        "throughput_mb_s": 55.397,
+        "latency_ms": {
+          "mean": 183.16,
+          "sd": 53.38,
+          "min": 79.59,
+          "p50": 181.16,
+          "p95": 256.15,
+          "p99": 256.31,
+          "max": 256.35
+        },
+        "ttfb_ms": {
+          "p50": 164.93,
+          "p95": 225.64,
+          "p99": 231.98
+        },
+        "concurrency": 25,
+        "http_206_count": 30
+      },
+      {
+        "total_requests": 30,
+        "ok_requests": 30,
+        "error_count": 0,
+        "error_rate_pct": 0.0,
+        "duration_s": 0.405,
+        "rps": 74.07,
+        "throughput_mb_s": 37.034,
+        "latency_ms": {
+          "mean": 264.3,
+          "sd": 119.17,
+          "min": 63.88,
+          "p50": 318.22,
+          "p95": 386.39,
+          "p99": 388.2,
+          "max": 388.37
+        },
+        "ttfb_ms": {
+          "p50": 303.94,
+          "p95": 369.26,
+          "p99": 373.84
+        },
+        "concurrency": 50,
+        "http_206_count": 30
+      }
+    ]
+  },
+  "scenario_3_preview_cache": {
+    "cold_ms": 14764.66,
+    "cold_worker_render_ms": null,
+    "warm": {
+      "total_requests": 10,
+      "ok_requests": 10,
+      "error_count": 0,
+      "error_rate_pct": 0.0,
+      "duration_s": 0.186,
+      "rps": 53.82,
+      "throughput_mb_s": 23.129,
+      "latency_ms": {
+        "mean": 17.44,
+        "sd": 7.95,
+        "min": 13.19,
+        "p50": 14.49,
+        "p95": 30.16,
+        "p99": 37.49,
+        "max": 39.32
+      },
+      "ttfb_ms": {
+        "p50": 13.43,
+        "p95": 29.78,
+        "p99": 37.04
+      }
+    },
+    "warm_cached_hits": 10,
+    "speedup_p50_x": 1019.0
+  },
+  "docker_use_post_load": {
+    "captured_at_utc": "2026-12-15T11:54:36.289616+00:00",
+    "host_mem_total_mib": 7775.3,
+    "host_mem_available_mib": 1719.3,
+    "host_swap_total_mib": 4096.0,
+    "host_swap_free_mib": 3809.1,
+    "containers": [
+      {
+        "name": "da-platform-cloud-caddy-1",
+        "cpu_pct": "0.00%",
+        "mem_usage": "24.57MiB / 7.593GiB",
+        "mem_pct": "0.32%",
+        "pids": "8"
+      },
+      {
+        "name": "da-platform-cloud-content-generation-worker-1",
+        "cpu_pct": "0.02%",
+        "mem_usage": "120.3MiB / 7.593GiB",
+        "mem_pct": "1.55%",
+        "pids": "5"
+      },
+      {
+        "name": "da-platform-cloud-core-api-1",
+        "cpu_pct": "1.19%",
+        "mem_usage": "138.3MiB / 7.593GiB",
+        "mem_pct": "1.78%",
+        "pids": "11"
+      },
+      {
+        "name": "da-platform-cloud-document-worker-1",
+        "cpu_pct": "0.05%",
+        "mem_usage": "692.4MiB / 3GiB",
+        "mem_pct": "22.54%",
+        "pids": "21"
+      },
+      {
+        "name": "da-platform-cloud-embedding-service-1",
+        "cpu_pct": "0.15%",
+        "mem_usage": "3.567GiB / 7.593GiB",
+        "mem_pct": "46.97%",
+        "pids": "19"
+      },
+      {
+        "name": "da-platform-cloud-mcp-service-1",
+        "cpu_pct": "0.19%",
+        "mem_usage": "72.77MiB / 7.593GiB",
+        "mem_pct": "0.94%",
+        "pids": "8"
+      },
+      {
+        "name": "da-platform-cloud-micro-content-video-worker-1",
+        "cpu_pct": "0.04%",
+        "mem_usage": "417.9MiB / 7.593GiB",
+        "mem_pct": "5.38%",
+        "pids": "12"
+      },
+      {
+        "name": "da-platform-cloud-minio-1",
+        "cpu_pct": "6.20%",
+        "mem_usage": "83.38MiB / 7.593GiB",
+        "mem_pct": "1.07%",
+        "pids": "11"
+      },
+      {
+        "name": "da-platform-cloud-outbox-worker-1",
+        "cpu_pct": "0.02%",
+        "mem_usage": "162.2MiB / 7.593GiB",
+        "mem_pct": "2.09%",
+        "pids": "9"
+      },
+      {
+        "name": "da-platform-cloud-postgres-1",
+        "cpu_pct": "4.68%",
+        "mem_usage": "52.73MiB / 7.593GiB",
+        "mem_pct": "0.68%",
+        "pids": "14"
+      },
+      {
+        "name": "da-platform-cloud-qdrant-1",
+        "cpu_pct": "3.68%",
+        "mem_usage": "35.05MiB / 7.593GiB",
+        "mem_pct": "0.45%",
+        "pids": "16"
+      },
+      {
+        "name": "da-platform-cloud-redis-1",
+        "cpu_pct": "2.41%",
+        "mem_usage": "11.66MiB / 7.593GiB",
+        "mem_pct": "0.15%",
+        "pids": "13"
+      },
+      {
+        "name": "da-platform-cloud-video-mcp-1",
+        "cpu_pct": "0.00%",
+        "mem_usage": "7.609MiB / 512MiB",
+        "mem_pct": "1.49%",
+        "pids": "8"
+      },
+      {
+        "name": "da-platform-cloud-web-1",
+        "cpu_pct": "0.00%",
+        "mem_usage": "161MiB / 7.593GiB",
+        "mem_pct": "2.07%",
+        "pids": "11"
+      }
+    ]
+  }
+}
